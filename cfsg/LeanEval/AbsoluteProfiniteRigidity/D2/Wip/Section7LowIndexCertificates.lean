@@ -1,0 +1,29 @@
+module
+
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate6A
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate6B
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate7A
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate7B
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate7C
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate7D
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate8A
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate8B
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate9
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate10
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate12AProof
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate12BProof
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate12CProof
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate12DProof
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate12EProof
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate12FProof
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCertificate12GProof
+
+@[expose] public section
+
+/-!
+# Explicit low-index cocycle certificates
+
+The model certificates are split into independent modules so each finite
+kernel computation stays within Lean's verifier resource bounds.  Importing
+this file preserves the original aggregate API.
+-/

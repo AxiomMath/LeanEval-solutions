@@ -1,0 +1,72 @@
+module
+
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_720
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_721
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_722
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_723
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_724
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_725
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_726
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_727
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_728
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_729
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_730
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_731
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_732
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_733
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_734
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_735
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_736
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_737
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_738
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_739
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_740
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_741
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_742
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_743
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_744
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_745
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C15b.L0_746
+
+public section
+
+namespace CFSG.LeanEval.Ore.Fi24S
+
+open CFSG.LeanEval.Ore.CertKitBig
+
+set_option maxRecDepth 100000
+-- Expensive: kernel-checked `decide`/`rfl` evaluation of a large certificate (exceeds the default heartbeat limit).
+set_option maxHeartbeats 0
+
+theorem C15b_lv0_g18 : ∀ j, 720 ≤ j → j < 747 → (((C15b_cfg.Ts 0 C15b_cfg.E.idC).drop (j * 411)).take 411).all (okT C15b_cfg (C15b_A 0) 0) = true := by
+  intro j h1 h2
+  interval_cases j
+  · exact C15b_lv0_c720
+  · exact C15b_lv0_c721
+  · exact C15b_lv0_c722
+  · exact C15b_lv0_c723
+  · exact C15b_lv0_c724
+  · exact C15b_lv0_c725
+  · exact C15b_lv0_c726
+  · exact C15b_lv0_c727
+  · exact C15b_lv0_c728
+  · exact C15b_lv0_c729
+  · exact C15b_lv0_c730
+  · exact C15b_lv0_c731
+  · exact C15b_lv0_c732
+  · exact C15b_lv0_c733
+  · exact C15b_lv0_c734
+  · exact C15b_lv0_c735
+  · exact C15b_lv0_c736
+  · exact C15b_lv0_c737
+  · exact C15b_lv0_c738
+  · exact C15b_lv0_c739
+  · exact C15b_lv0_c740
+  · exact C15b_lv0_c741
+  · exact C15b_lv0_c742
+  · exact C15b_lv0_c743
+  · exact C15b_lv0_c744
+  · exact C15b_lv0_c745
+  · exact C15b_lv0_c746
+
+end CFSG.LeanEval.Ore.Fi24S

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge.RamanujanPetersson.Clean",
+  "solution_module": "LeanEval.RamanujanPetersson.Solution",
+  "theorem_names": [
+    "ramanujan_petersson"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

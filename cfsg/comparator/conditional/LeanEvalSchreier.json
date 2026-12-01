@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge.Schreier.Fast",
+  "solution_module": "LeanEval.Schreier.SolutionConditional",
+  "theorem_names": [
+    "schreier_conjecture"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

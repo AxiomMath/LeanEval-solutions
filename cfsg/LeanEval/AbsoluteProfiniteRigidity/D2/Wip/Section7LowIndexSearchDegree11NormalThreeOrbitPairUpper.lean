@@ -1,0 +1,103 @@
+module
+
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexCheckedSwapClosure
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow00
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow01
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow02
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow03
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow04
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow05
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow06
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow07
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow08
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow09
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow10
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow11
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow12
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow13
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow14
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow15
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow16
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow17
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow18
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow19
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow20
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow21
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow22
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow23
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow24
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow25
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow26
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow27
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow28
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow29
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow30
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow31
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow32
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow33
+public import LeanEval.AbsoluteProfiniteRigidity.D2.Wip.Section7LowIndexSearchDegree11NormalThreeOrbitPairUpperRow34
+
+@[expose] public section
+
+namespace Submission.Section7LowIndexSearch
+
+open Submission.Section7InvolutionMatching
+open Submission.Section7LowIndexModels
+
+noncomputable section
+
+private theorem degreeEleven_normalThree_orbitPairUpperCells
+    (i j : Fin 35) (hij : i.val ≤ j.val) :
+    checkNormalFormRowsOrbitPair 0 normalElevenThree
+      (degreeElevenThreeShallowBlocks i) (degreeElevenThreeShallowBlocks j) degreeElevenModels = true := by
+  fin_cases i
+  · exact degreeEleven_normalThree_orbitPairUpperRow_0 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_1 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_2 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_3 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_4 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_5 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_6 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_7 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_8 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_9 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_10 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_11 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_12 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_13 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_14 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_15 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_16 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_17 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_18 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_19 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_20 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_21 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_22 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_23 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_24 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_25 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_26 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_27 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_28 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_29 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_30 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_31 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_32 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_33 j hij
+  · exact degreeEleven_normalThree_orbitPairUpperRow_34 j hij
+
+theorem degreeEleven_normalThree_orbitPairUpperGrid_outcome
+    (y z : Equiv.Perm (Fin 11))
+    (hy : y ∈ compatibleInvolutions normalElevenThree)
+    (hz : z ∈ compatibleInvolutions normalElevenThree)
+    (hyz : (y * z) ^ 3 = 1) :
+    NormalFormLogicalOutcome ⟨normalElevenThree, y, z⟩ degreeElevenModels := by
+  exact normalFormLogicalOutcome_of_orbitPairUpperBlockGrid
+    0 normalElevenThree degreeElevenModels degreeElevenModels_swapYZClosed
+      35 degreeElevenThreeShallowBlocks degreeEleven_normalThree_shallowBlocks_cover
+      degreeEleven_normalThree_orbitPairUpperCells y z hy hz hyz
+
+end
+
+end Submission.Section7LowIndexSearch

@@ -1,0 +1,161 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "LeanEval solutions"
+  description: >-
+    Eleven problems of the LeanEval benchmark (leanprover/lean-eval), each proved verbatim in Lean 4 with only the standard axioms: six on Mathlib and the Stacks Project in Lean, five on the CFSG corpus (AxiomMath/CFSG at commit 965a077).
+  authors:
+    - "Axiom Math"
+  responsible_maintainers:
+    - "Vasily Ilin"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AG", "math.NT", "math.GR"]
+  msc2020:
+    - "14G15" # Finite ground fields in algebraic geometry
+    - "11F11" # Holomorphic modular forms of integral weight
+    - "20D05" # Finite simple groups and their classification
+    - "68V20" # Formalization of mathematics in connection with theorem provers
+
+sources:
+  - title: "P. Deligne, La conjecture de Weil. I, Publ. Math. IHÉS 43 (1974), 273–307."
+    id: "https://www.numdam.org/item/PMIHES_1974__43__273_0/"
+    relationship: formalizes
+  - title: "S. Ramanujan, On certain arithmetical functions, Trans. Cambridge Philos. Soc. 22 (1916), 159–184; proved by P. Deligne, La conjecture de Weil. I, Publ. Math. IHÉS 43 (1974), 273–307."
+    id: "https://doi.org/10.1007/BF02684373"
+    relationship: formalizes
+  - title: "I. Petrow and M. P. Young, The Weyl bound for Dirichlet L-functions of cube-free conductor, Ann. of Math. 192 (2020), Corollary 1.3."
+    id: "https://doi.org/10.4007/annals.2020.192.2.3"
+    relationship: formalizes
+  - title: "J. Kollár, M. Lieblich, M. Olsson and W. Sawin, Topological reconstruction theorems for varieties, Theorem 1.4.3."
+    id: "https://arxiv.org/abs/2003.04847"
+    relationship: formalizes
+  - title: "W. Sawin and M. Shusterman, On the Chowla and twin primes conjectures over F_q[T], Ann. of Math. 196 (2022), Theorems 1.1 and 1.3."
+    id: "https://doi.org/10.4007/annals.2022.196.2.1"
+    relationship: formalizes
+  - title: "G. Faltings, Endlichkeitssätze für abelsche Varietäten über Zahlkörpern, Invent. Math. 73 (1983), 349–366."
+    id: "https://doi.org/10.1007/BF01388432"
+    relationship: formalizes
+  - title: "M. R. Bridson, D. B. McReynolds, A. W. Reid and R. Spitler, Absolute profinite rigidity and hyperbolic geometry, Ann. of Math. 192 (2020), Theorem 7.1."
+    id: "https://doi.org/10.4007/annals.2020.192.3.1"
+    relationship: formalizes
+  - title: "The 5-transitive finite permutation groups (a consequence of the classification of finite simple groups); see P. J. Cameron, Permutation Groups (1999)."
+    id: "five-transitive-groups-folklore"
+    relationship: formalizes
+  - title: "N. Nikolov and D. Segal, On finitely generated profinite groups, I: strong completeness and uniform bounds, Ann. of Math. 165 (2007), 171–238, Theorem 1.1."
+    id: "https://doi.org/10.4007/annals.2007.165.171"
+    relationship: formalizes
+  - title: "M. W. Liebeck, E. A. O'Brien, A. Shalev and P. H. Tiep, The Ore conjecture, J. Eur. Math. Soc. 12 (2010), 939–1008, Theorem 1."
+    id: "https://doi.org/10.4171/JEMS/220"
+    relationship: formalizes
+  - title: "O. Schreier, Über die Erweiterung von Gruppen II, Abh. Math. Sem. Univ. Hamburg 4 (1926); a consequence of the classification of finite simple groups."
+    id: "schreier-1926-conjecture"
+    relationship: formalizes
+  - title: "LeanEval: a benchmark of formal statements (leanprover/lean-eval)."
+    id: "https://github.com/leanprover/lean-eval"
+    relationship: other
+
+related_formalizations:
+  - id: "https://github.com/AxiomMath/Stacks/tree/c496df0d9beea9deaeabcea8492605f9a0a2313b"
+    note: "stacks/ depends on the Stacks Project in Lean at this commit."
+  - id: "https://github.com/AxiomMath/CFSG/tree/965a0775e82217494217503621b843e1b0e1e337"
+    note: "cfsg/ depends on the CFSG corpus at this commit; the unconditional solutions use its proof of the classification."
+
+status:
+  scope: "Eleven LeanEval problems, each statement verbatim from LeanEval and proved without sorry. The five CFSG results are also proved conditionally on the classification statement."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "weil_conjectures"
+      file: "stacks/LeanEval/Weil/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "stacks/comparator/LeanEvalWeil.json"
+      literature_dependencies: []
+    - declaration: "ramanujan_petersson"
+      file: "stacks/LeanEval/RamanujanPetersson/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "stacks/comparator/LeanEvalRamanujanPetersson.json"
+      literature_dependencies: []
+    - declaration: "corollary_1_3"
+      file: "stacks/LeanEval/DirichletWeyl/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "stacks/comparator/LeanEvalDirichletWeyl.json"
+      literature_dependencies: []
+    - declaration: "kollar_lieblich_olsson_sawin"
+      file: "stacks/LeanEval/KollarLieblichOlssonSawin/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "stacks/comparator/LeanEvalKollarLieblichOlssonSawin.json"
+      literature_dependencies: []
+    - declaration: "ChowlaAndTwinPrimeOverFqT.theorem_1_1"
+      file: "stacks/LeanEval/Chowla/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "stacks/comparator/LeanEvalChowla.json"
+      literature_dependencies: []
+    - declaration: "ChowlaAndTwinPrimeOverFqT.theorem_1_3"
+      file: "stacks/LeanEval/Chowla/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "stacks/comparator/LeanEvalChowla.json"
+      literature_dependencies: []
+    - declaration: "LeanEval.AlgebraicGeometry.Faltings.finite_setOf_place_notMem"
+      file: "stacks/LeanEval/Faltings/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "stacks/comparator/LeanEvalFaltings.json"
+      literature_dependencies: []
+    - declaration: "LeanEval.AlgebraicGeometry.Faltings.faltings"
+      file: "stacks/LeanEval/Faltings/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "stacks/comparator/LeanEvalFaltings.json"
+      literature_dependencies: []
+    - declaration: "theorem_7_1"
+      file: "cfsg/LeanEval/AbsoluteProfiniteRigidity/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "cfsg/comparator/unconditional/LeanEvalAbsoluteProfiniteRigidity.json"
+      literature_dependencies: []
+    - declaration: "five_transitive_card_classification"
+      file: "cfsg/LeanEval/FiveTransitive/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "cfsg/comparator/unconditional/LeanEvalFiveTransitive.json"
+      literature_dependencies: []
+    - declaration: "nikolov_segal"
+      file: "cfsg/LeanEval/NikolovSegal/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "cfsg/comparator/unconditional/LeanEvalNikolovSegal.json"
+      literature_dependencies: []
+    - declaration: "ore_conjecture"
+      file: "cfsg/LeanEval/Ore/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "cfsg/comparator/unconditional/LeanEvalOre.json"
+      literature_dependencies: []
+    - declaration: "schreier_conjecture"
+      file: "cfsg/LeanEval/Schreier/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "cfsg/comparator/unconditional/LeanEvalSchreier.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: autonomous
+      framework: "AxiomProver"
+
+review:
+  status: self-assessed
+  reviewers: ["Axiom Math"]
+
+acknowledgements: >-
+    We thank the LeanEval maintainers and problem submitters, and the Mathlib, Stacks Project in Lean and Tau Ceti contributors.

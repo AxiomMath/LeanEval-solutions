@@ -1,0 +1,16 @@
+module
+
+public import LeanEval.Ore.Sporadic.Fi22b.Cls.CO54D
+
+public section
+
+namespace CFSG.LeanEval.Ore.Fi22S
+
+set_option maxRecDepth 100000
+-- Expensive: kernel-checked `decide`/`rfl` evaluation of a large certificate (exceeds the default heartbeat limit).
+set_option maxHeartbeats 0
+
+theorem rslice_54_2 : repsPart (cfg (gp54.map fun c => (c, c)) (FXof2 (fx54.map fun t => ((t.1, t.1), t.2, t.2))) cg54 cg54) oA54 oR54 2 0 3 = true := by
+  decide +kernel
+
+end CFSG.LeanEval.Ore.Fi22S

@@ -1,0 +1,69 @@
+module
+
+public import LeanEval.Ore.Lie.TwistedE6.G.TwoFpfMat
+public import LeanEval.Ore.Lie.TwistedE6.G.TwoFpfPhi
+public import CFSG.LieType.Steinberg.TwistedE6.Local
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+/-!
+# Bridge from `F₄`-matrices to endomorphisms of `V₂₇` (T2-F)
+
+`Psi E : Mat →+* End k (Fin 27 →₀ k)`; the root operators of the twisted `E₆` module are `Psi` of the
+`0/1` patterns `emat j`.
+-/
+
+public noncomputable section
+
+namespace CFSG.LeanEval.Ore.TwoFpf
+
+open CFSG.LieType.Steinberg.Minuscule CFSG.LieType.Steinberg.TwistedE6 CFSG.Blueprint.Chevalley
+
+variable {k : Type} [Field k] (E : Emb k)
+
+theorem Emb.two (E : Emb k) : (2 : k) = 0 := by
+  have h : E.phi (1 + 1) = E.phi 0 := congrArg E.phi (by decide)
+  rw [map_add, map_one, map_zero] at h
+  rwa [one_add_one_eq_two] at h
+
+theorem Emb.neg_one (E : Emb k) : (-1 : k) = 1 := by
+  have := Emb.two E
+  linear_combination -this
+
+/-- matrices over `F₄` act on `V₂₇ = k^27` -/
+@[expose] def Psi : Mat →+* Module.End k (Fin e6Data.d →₀ k) :=
+  ((Matrix.toLinAlgEquiv (Finsupp.basisSingleOne : Module.Basis (Fin e6Data.d) k _)).toRingEquiv :
+    Matrix (Fin e6Data.d) (Fin e6Data.d) k →+* _).comp E.phi.mapMatrix
+
+theorem e6_len : (Tag.rootCertificate .E6).roots.length = 72 := by decide +kernel
+
+theorem Psi_single (M : Mat) (a : Fin e6Data.d) :
+    Psi E M (Finsupp.single a 1) = ∑ b, E.phi (M b a) • Finsupp.single b (1 : k) := by
+  have h := Matrix.toLin_self (Finsupp.basisSingleOne : Module.Basis (Fin e6Data.d) k _)
+    (Finsupp.basisSingleOne : Module.Basis (Fin e6Data.d) k _) (E.phi.mapMatrix M) a
+  have e : Psi E M = Matrix.toLin (Finsupp.basisSingleOne : Module.Basis (Fin e6Data.d) k _)
+    (Finsupp.basisSingleOne : Module.Basis (Fin e6Data.d) k _) (E.phi.mapMatrix M) := rfl
+  have hb : ∀ i, (Finsupp.basisSingleOne : Module.Basis (Fin e6Data.d) k _) i =
+      Finsupp.single i 1 := fun i => by simp
+  rw [e, ← hb a, h]
+  simp [hb, RingHom.mapMatrix_apply]
+
+theorem rootOp_eq {j : ℕ} (hj : j < 72) :
+    e6Data.rootOp k ((Tag.rootCertificate .E6).root j) = Psi E (emat j) := by
+  rw [MinData.rootOp_root (by rw [e6_len]; exact hj)]
+  refine ext_single fun a => ?_
+  rw [MinData.E, toEnd_single, Psi_single]
+  unfold digVec
+  split_ifs with h
+  · rw [Finset.sum_eq_single (⟨_, h.2⟩ : Fin e6Data.d)]
+    · simp [emat, h.1, E.neg_one]
+    · intro b _ hb
+      have : ¬ (2 ≤ dig (e6Data.op j) a ∧ dig (e6Data.op j) a / 2 - 1 = (b : ℕ)) := fun hh =>
+        hb (Fin.ext hh.2.symm)
+      simp [emat, this]
+    · simp
+  · refine (Finset.sum_eq_zero fun b _ => ?_).symm
+    have : ¬ (2 ≤ dig (e6Data.op j) a ∧ dig (e6Data.op j) a / 2 - 1 = (b : ℕ)) := fun hh =>
+      h ⟨hh.1, hh.2 ▸ b.2⟩
+    simp [emat, this]
+
+end CFSG.LeanEval.Ore.TwoFpf

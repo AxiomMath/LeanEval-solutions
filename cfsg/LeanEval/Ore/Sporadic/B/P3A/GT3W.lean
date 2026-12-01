@@ -1,0 +1,35 @@
+module
+
+import CFSG.Certificates.Kernel.BabyMonster.Load
+public import CFSG.Certificates.Kernel.BabyMonster.F2
+public import LeanEval.Ore.Sporadic.B.P3A.GT3D
+
+#bm_bool CFSG.KC.BM.P3A wf_TU3_2 (CFSG.KC.BM.wfMat TU3_2)
+#bm_bool CFSG.KC.BM.P3A wf_TU3_3 (CFSG.KC.BM.wfMat TU3_3)
+#bm_bool CFSG.KC.BM.P3A wf_TU3_4 (CFSG.KC.BM.wfMat TU3_4)
+#bm_bool CFSG.KC.BM.P3A wf_TU3_5 (CFSG.KC.BM.wfMat TU3_5)
+#bm_bool CFSG.KC.BM.P3A wf_TU3_6 (CFSG.KC.BM.wfMat TU3_6)
+#bm_bool CFSG.KC.BM.P3A wf_TU3_7 (CFSG.KC.BM.wfMat TU3_7)
+#bm_bool CFSG.KC.BM.P3A wf_TU3_8 (CFSG.KC.BM.wfMat TU3_8)
+#bm_bool CFSG.KC.BM.P3A wf_TU3_9 (CFSG.KC.BM.wfMat TU3_9)
+#bm_bool CFSG.KC.BM.P3A wf_TU3_10 (CFSG.KC.BM.wfMat TU3_10)
+#bm_bool CFSG.KC.BM.P3A wf_TU3_11 (CFSG.KC.BM.wfMat TU3_11)
+#bm_bool CFSG.KC.BM.P3A wf_TU3_12 (CFSG.KC.BM.wfMat TU3_12)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_2 (CFSG.KC.BM.wfMat TV3_2)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_3 (CFSG.KC.BM.wfMat TV3_3)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_4 (CFSG.KC.BM.wfMat TV3_4)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_5 (CFSG.KC.BM.wfMat TV3_5)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_6 (CFSG.KC.BM.wfMat TV3_6)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_7 (CFSG.KC.BM.wfMat TV3_7)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_8 (CFSG.KC.BM.wfMat TV3_8)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_9 (CFSG.KC.BM.wfMat TV3_9)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_10 (CFSG.KC.BM.wfMat TV3_10)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_11 (CFSG.KC.BM.wfMat TV3_11)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_12 (CFSG.KC.BM.wfMat TV3_12)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_13 (CFSG.KC.BM.wfMat TV3_13)
+#bm_bool CFSG.KC.BM.P3A wf_TV3_14 (CFSG.KC.BM.wfMat TV3_14)
+#bm_bool CFSG.KC.BM.P3A wf_PV3_q1 (CFSG.KC.BM.wfMat PV3_q1)
+#bm_bool CFSG.KC.BM.P3A wf_PV3_q2 (CFSG.KC.BM.wfMat PV3_q2)
+#bm_bool CFSG.KC.BM.P3A wf_PV3_a0 (CFSG.KC.BM.wfMat PV3_a0)
+#bm_bool CFSG.KC.BM.P3A wf_QG3 (CFSG.KC.BM.wfMat QG3)
+#bm_bool CFSG.KC.BM.P3A wf_QGA3 (CFSG.KC.BM.wfMat QGA3)

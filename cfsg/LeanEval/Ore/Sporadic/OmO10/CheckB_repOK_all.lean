@@ -1,0 +1,207 @@
+module
+
+public import LeanEval.Ore.Sporadic.OmO10.Data
+public import LeanEval.Ore.Sporadic.CertKitOm.Decomp
+public import LeanEval.Ore.Sporadic.CertKitOm.Roots
+public import Mathlib.Tactic.IntervalCases
+
+
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep0
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep1
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep2
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep3
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep4
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep5
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep6
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep7
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep8
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep9
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep10
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep11
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep12
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep13
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep14
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep15
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep16
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep17
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep18
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep19
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep20
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep21
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep22
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep23
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep24
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep25
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep26
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep27
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep28
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep29
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep30
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep31
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep32
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep33
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep34
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep35
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep36
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep37
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep38
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep39
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep40
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep41
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep42
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep43
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep44
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep45
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep46
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep47
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep48
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep49
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep50
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep51
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep52
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep53
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep54
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep55
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep56
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep57
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep58
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep59
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep60
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep61
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep62
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep63
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep64
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep65
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep66
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep67
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep68
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep69
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep70
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep71
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep72
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep73
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep74
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep75
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep76
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep77
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep78
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep79
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep80
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep81
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep82
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep83
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep84
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep85
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep86
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep87
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep88
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep89
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep90
+public import LeanEval.Ore.Sporadic.OmO10.CheckRep91
+
+public section
+
+set_option maxRecDepth 1000000
+
+namespace CFSG.LeanEval.Ore.CertKitOm.OmO10
+
+theorem repOK_all : (List.range data.K).all data.repOK = true := by
+  have hK : data.K = 92 := rfl
+  rw [List.all_eq_true]
+  intro k hk
+  rw [List.mem_range, hK] at hk
+  interval_cases k
+  · exact repOK_0
+  · exact repOK_1
+  · exact repOK_2
+  · exact repOK_3
+  · exact repOK_4
+  · exact repOK_5
+  · exact repOK_6
+  · exact repOK_7
+  · exact repOK_8
+  · exact repOK_9
+  · exact repOK_10
+  · exact repOK_11
+  · exact repOK_12
+  · exact repOK_13
+  · exact repOK_14
+  · exact repOK_15
+  · exact repOK_16
+  · exact repOK_17
+  · exact repOK_18
+  · exact repOK_19
+  · exact repOK_20
+  · exact repOK_21
+  · exact repOK_22
+  · exact repOK_23
+  · exact repOK_24
+  · exact repOK_25
+  · exact repOK_26
+  · exact repOK_27
+  · exact repOK_28
+  · exact repOK_29
+  · exact repOK_30
+  · exact repOK_31
+  · exact repOK_32
+  · exact repOK_33
+  · exact repOK_34
+  · exact repOK_35
+  · exact repOK_36
+  · exact repOK_37
+  · exact repOK_38
+  · exact repOK_39
+  · exact repOK_40
+  · exact repOK_41
+  · exact repOK_42
+  · exact repOK_43
+  · exact repOK_44
+  · exact repOK_45
+  · exact repOK_46
+  · exact repOK_47
+  · exact repOK_48
+  · exact repOK_49
+  · exact repOK_50
+  · exact repOK_51
+  · exact repOK_52
+  · exact repOK_53
+  · exact repOK_54
+  · exact repOK_55
+  · exact repOK_56
+  · exact repOK_57
+  · exact repOK_58
+  · exact repOK_59
+  · exact repOK_60
+  · exact repOK_61
+  · exact repOK_62
+  · exact repOK_63
+  · exact repOK_64
+  · exact repOK_65
+  · exact repOK_66
+  · exact repOK_67
+  · exact repOK_68
+  · exact repOK_69
+  · exact repOK_70
+  · exact repOK_71
+  · exact repOK_72
+  · exact repOK_73
+  · exact repOK_74
+  · exact repOK_75
+  · exact repOK_76
+  · exact repOK_77
+  · exact repOK_78
+  · exact repOK_79
+  · exact repOK_80
+  · exact repOK_81
+  · exact repOK_82
+  · exact repOK_83
+  · exact repOK_84
+  · exact repOK_85
+  · exact repOK_86
+  · exact repOK_87
+  · exact repOK_88
+  · exact repOK_89
+  · exact repOK_90
+  · exact repOK_91
+
+end CFSG.LeanEval.Ore.CertKitOm.OmO10

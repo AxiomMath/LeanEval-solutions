@@ -1,0 +1,307 @@
+module
+
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import StacksFrontier.RingTheory.RegularLocalRing.UniqueFactorization
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.RingTheory.Localization.Away.Basic
+
+set_option maxSynthPendingDepth 3
+
+/-!
+# Abhyankar, node C1a: the local ring `S[t]_{𝔪 S[t]}` of a pencil
+
+`S` a local UFD of dimension two, `K = Frac S`, `t = a/b` in lowest terms with `a, b ∈ 𝔪`.
+Pieces: lowest terms (`exists_lowest_terms`), primes over `(a, b)` (`eq_maximalIdeal_of_prime_mem`),
+the kernel of `S[X] → K, X ↦ t` (`C_mul_X_sub_C_dvd`).
+-/
+
+@[expose] public noncomputable section
+
+namespace KLOS.Abh.PL
+
+open Polynomial IsLocalRing
+
+variable {S : Type*} [CommRing S] [IsDomain S] [IsLocalRing S]
+variable {K : Type*} [Field K] [Algebra S K] [IsFractionRing S K]
+
+/-- `t = a / b` in lowest terms with `a, b` non-units. -/
+theorem exists_lowest_terms [UniqueFactorizationMonoid S] (t : K)
+    (h1 : t ∉ Set.range (algebraMap S K)) (h2 : t⁻¹ ∉ Set.range (algebraMap S K)) :
+    ∃ a b : S, IsRelPrime a b ∧ a ∈ maximalIdeal S ∧ b ∈ maximalIdeal S ∧ a ≠ 0 ∧ b ≠ 0 ∧
+      t * algebraMap S K b = algebraMap S K a := by
+  obtain ⟨x, y, hy, hxy⟩ := IsFractionRing.div_surjective (A := S) t
+  have hy0 : y ≠ 0 := nonZeroDivisors.ne_zero hy
+  obtain ⟨a, b, c, hab, hca, hcb⟩ := UniqueFactorizationMonoid.exists_reduced_factors' x y hy0
+  have hc0 : c ≠ 0 := by rintro rfl; simp at hcb; exact hy0 hcb.symm
+  have hb0 : b ≠ 0 := by rintro rfl; simp at hcb; exact hy0 hcb.symm
+  have hinj := IsFractionRing.injective S K
+  have hbK : algebraMap S K b ≠ 0 := (map_ne_zero_iff _ hinj).2 hb0
+  have hcK : algebraMap S K c ≠ 0 := (map_ne_zero_iff _ hinj).2 hc0
+  have ht : t * algebraMap S K b = algebraMap S K a := by
+    have hyK : algebraMap S K y ≠ 0 := (map_ne_zero_iff _ hinj).2 hy0
+    rw [← hxy] at *
+    rw [← hca, ← hcb] at *
+    simp only [map_mul] at *
+    field_simp
+  have ha0 : a ≠ 0 := by
+    rintro rfl
+    simp at ht
+    rcases ht with h | h
+    · apply h2; rw [h]; exact ⟨0, by simp⟩
+    · exact hb0 h
+  refine ⟨a, b, hab, ?_, ?_, ha0, hb0, ht⟩
+  · rw [mem_maximalIdeal, mem_nonunits_iff]
+    intro hu
+    apply h2
+    refine ⟨hu.unit⁻¹.1 * b, ?_⟩
+    have hU : algebraMap S K (hu.unit⁻¹.1) * algebraMap S K a = 1 := by
+      rw [← map_mul]; simp
+    rw [map_mul]
+    refine eq_inv_of_mul_eq_one_left ?_
+    calc algebraMap S K (hu.unit⁻¹.1) * algebraMap S K b * t
+        = algebraMap S K (hu.unit⁻¹.1) * (t * algebraMap S K b) := by ring
+      _ = 1 := by rw [ht]; exact hU
+  · rw [mem_maximalIdeal, mem_nonunits_iff]
+    intro hu
+    apply h1
+    refine ⟨a * hu.unit⁻¹.1, ?_⟩
+    have hV : algebraMap S K b * algebraMap S K (hu.unit⁻¹.1) = 1 := by
+      rw [← map_mul]; simp
+    rw [map_mul, ← ht]
+    calc t * algebraMap S K b * algebraMap S K (hu.unit⁻¹.1)
+        = t * (algebraMap S K b * algebraMap S K (hu.unit⁻¹.1)) := by ring
+      _ = t := by rw [hV, mul_one]
+
+/-- In a two-dimensional local UFD, the only prime containing two coprime nonzero elements is `𝔪`. -/
+theorem eq_maximalIdeal_of_prime_mem [UniqueFactorizationMonoid S] (hdim : ringKrullDim S = 2)
+    {a b : S} (hab : IsRelPrime a b) (ha0 : a ≠ 0) (p : Ideal S) [hp : p.IsPrime]
+    (ha : a ∈ p) (hb : b ∈ p) : p = maximalIdeal S := by
+  by_contra hne
+  have hlt : p < maximalIdeal S := lt_of_le_of_ne (le_maximalIdeal hp.ne_top) hne
+  have hp0 : p ≠ ⊥ := fun h => ha0 (by simpa [h] using ha)
+  obtain ⟨π, hπp, hπ⟩ := hp.exists_mem_prime_of_ne_bot hp0
+  have hq : (Ideal.span {π}).IsPrime := (Ideal.span_singleton_prime hπ.ne_zero).2 hπ
+  have hqp : Ideal.span {π} ≤ p := (Ideal.span_singleton_le_iff_mem p).2 hπp
+  have hmax : (maximalIdeal S).height = 2 := by
+    have := IsLocalRing.maximalIdeal_height_eq_ringKrullDim (R := S)
+    rw [hdim] at this
+    have h' : ((maximalIdeal S).height : WithBot ℕ∞) = ((2 : ℕ∞) : WithBot ℕ∞) := by
+      rw [this]; rfl
+    exact WithBot.coe_injective h'
+  have h1 := Ideal.height_add_one_le_of_lt_of_isPrime hlt
+  rcases hqp.eq_or_lt with heq | hlt2
+  · have hπa : π ∣ a := Ideal.mem_span_singleton.1 (heq ▸ ha)
+    have hπb : π ∣ b := Ideal.mem_span_singleton.1 (heq ▸ hb)
+    exact hπ.not_unit (hab hπa hπb)
+  · have h2 := Ideal.height_add_one_le_of_lt_of_isPrime hlt2
+    have h3 : (⊥ : Ideal S).height + 1 ≤ (Ideal.span {π}).height :=
+      Ideal.height_add_one_le_of_lt_of_isPrime (bot_lt_iff_ne_bot.2 (by simpa using hπ.ne_zero))
+    rw [Ideal.height_bot] at h3
+    rw [hmax] at h1
+    have h4 : (Ideal.span {π}).height + 1 + 1 ≤ 2 :=
+      (add_le_add_left h2 1).trans h1
+    have h5 : (0 + 1 + 1 + 1 : ℕ∞) ≤ 2 := (add_le_add_left (add_le_add_left h3 1) 1).trans h4
+    norm_num at h5
+
+/-- The kernel of `S[X] → K, X ↦ t` is generated by `b X - a` (Gauss). -/
+theorem C_mul_X_sub_C_dvd [UniqueFactorizationMonoid S] {a b : S} (hab : IsRelPrime a b) (hb : b ≠ 0)
+    {t : K} (ht : t * algebraMap S K b = algebraMap S K a) (P : S[X])
+    (hP : aeval t P = 0) : (C b * X - C a) ∣ P := by
+  haveI := instIsGCDMonoidOfUniqueFactorizationMonoid S
+  have prim : (C b * X - C a).IsPrimitive := by
+    intro r hr
+    rw [Polynomial.C_dvd_iff_dvd_coeff] at hr
+    have h1 := hr 1
+    have h0 := hr 0
+    simp [coeff_C, coeff_X] at h1 h0
+    exact hab h0 h1
+  rw [prim.dvd_iff_fraction_map_dvd_fraction_map K]
+  have hmap : (C b * X - C a).map (algebraMap S K) = C (algebraMap S K b) * (X - C t) := by
+    simp only [Polynomial.map_sub, Polynomial.map_mul, map_C, map_X, mul_sub, ← C_mul]
+    rw [mul_comm (algebraMap S K b) t, ht]
+  rw [hmap]
+  have hbK : algebraMap S K b ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective S K)).2 hb
+  rw [(isUnit_C.2 (IsUnit.mk0 _ hbK)).mul_left_dvd]
+  rw [Polynomial.dvd_iff_isRoot]
+  simpa [Polynomial.IsRoot, eval_map_algebraMap] using hP
+
+section Ring
+
+variable (S) in
+/-- The element `t` of the subalgebra `S[t]`. -/
+def tA (t : K) : Algebra.adjoin S {t} := ⟨t, Algebra.self_mem_adjoin_singleton S t⟩
+
+variable (S) in
+/-- The evaluation `S[X] → S[t]`. -/
+def psi (t : K) : S[X] →ₐ[S] Algebra.adjoin S {t} := aeval (tA S t)
+
+theorem val_psi (t : K) (P : S[X]) : ((psi S t P : Algebra.adjoin S {t}) : K) = aeval t P := by
+  have := Polynomial.aeval_algHom_apply (Algebra.adjoin S {t}).val (tA S t) P
+  simpa [psi, tA] using this.symm
+
+theorem psi_surjective (t : K) : Function.Surjective (psi S t) := by
+  rintro ⟨x, hx⟩
+  rw [Algebra.adjoin_singleton_eq_range_aeval] at hx
+  obtain ⟨P, rfl⟩ := hx
+  exact ⟨P, Subtype.ext (by simpa using val_psi t P)⟩
+
+theorem algebraMap_adjoin_injective (t : K) :
+    Function.Injective (algebraMap S (Algebra.adjoin S {t})) := fun x y h =>
+  IsFractionRing.injective S K (congrArg Subtype.val h)
+
+/-- The ideal `𝔪 S[X]`. -/
+def J : Ideal S[X] := Ideal.map (C : S →+* S[X]) (maximalIdeal S)
+
+theorem ker_psi_le [UniqueFactorizationMonoid S] {a b : S} (hab : IsRelPrime a b)
+    (hb0 : b ≠ 0) (ha : a ∈ maximalIdeal S) (hb : b ∈ maximalIdeal S) {t : K}
+    (ht : t * algebraMap S K b = algebraMap S K a) :
+    RingHom.ker (psi S t : S[X] →+* Algebra.adjoin S {t}) ≤ J (S := S) := by
+  intro P hP
+  have h0 : aeval t P = 0 := by
+    have := val_psi t P
+    rw [RingHom.mem_ker] at hP
+    have h1 : psi S t P = 0 := hP
+    rw [h1] at this
+    simpa using this.symm
+  obtain ⟨R, rfl⟩ := C_mul_X_sub_C_dvd hab hb0 ht P h0
+  refine Ideal.mul_mem_right _ _ (Ideal.sub_mem _ ?_ ?_)
+  · exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ hb)
+  · exact Ideal.mem_map_of_mem _ ha
+
+/-- `Q = 𝔪 S[t]`. -/
+def Q (t : K) : Ideal (Algebra.adjoin S {t}) := Ideal.map (psi S t) (J (S := S))
+
+theorem psi_C (t : K) (z : S) : psi S t (C z) = algebraMap S (Algebra.adjoin S {t}) z := by
+  simp [psi]
+
+section
+variable [UniqueFactorizationMonoid S] {a b : S} (hab : IsRelPrime a b) (hb0 : b ≠ 0)
+  (ha : a ∈ maximalIdeal S) (hb : b ∈ maximalIdeal S) {t : K}
+  (ht : t * algebraMap S K b = algebraMap S K a)
+include hab hb0 ha hb ht
+
+theorem Q_isPrime : (Q (S := S) t).IsPrime := by
+  haveI : (J (S := S)).IsPrime := Ideal.isPrime_map_C_of_isPrime
+  exact Ideal.map_isPrime_of_surjective (psi_surjective t) (ker_psi_le hab hb0 ha hb ht)
+
+theorem algebraMap_mem_Q {z : S} (hz : z ∈ maximalIdeal S) :
+    algebraMap S (Algebra.adjoin S {t}) z ∈ Q (S := S) t := by
+  rw [← psi_C]
+  exact Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem _ hz)
+
+theorem psi_notMem_Q (P : S[X]) (hP : ∃ i, IsUnit (P.coeff i)) : psi S t P ∉ Q (S := S) t := by
+  intro h
+  have h1 : P ∈ Ideal.comap (psi S t) (Q (S := S) t) := h
+  have hk : RingHom.ker (psi S t) ≤ J (S := S) := ker_psi_le hab hb0 ha hb ht
+  rw [Q, Ideal.comap_map_of_surjective _ (psi_surjective t), ← RingHom.ker_eq_comap_bot,
+    sup_eq_left.2 hk] at h1
+  obtain ⟨i, hi⟩ := hP
+  have := (Ideal.mem_map_C_iff.1 h1) i
+  exact (IsLocalRing.mem_maximalIdeal _).1 this |> fun h => h hi
+
+theorem Q_ne_bot (ha0 : a ≠ 0) : Q (S := S) t ≠ ⊥ := by
+  intro h
+  have := algebraMap_mem_Q hab hb0 ha hb ht ha
+  rw [h, Ideal.mem_bot] at this
+  exact ha0 (algebraMap_adjoin_injective t (by simpa using this))
+
+theorem Q_mem_minimalPrimes (hdim : ringKrullDim S = 2) (ha0 : a ≠ 0) :
+    Q (S := S) t ∈ (Ideal.span {algebraMap S (Algebra.adjoin S {t}) b}).minimalPrimes := by
+  haveI := Q_isPrime hab hb0 ha hb ht
+  refine ⟨⟨inferInstance, ?_⟩, fun q ⟨hq, hbq⟩ hqQ => ?_⟩
+  · exact (Ideal.span_singleton_le_iff_mem _).2 (algebraMap_mem_Q hab hb0 ha hb ht hb)
+  · have hb' : algebraMap S (Algebra.adjoin S {t}) b ∈ q := hbq (Ideal.mem_span_singleton_self _)
+    have ha' : algebraMap S (Algebra.adjoin S {t}) a ∈ q := by
+      have : algebraMap S (Algebra.adjoin S {t}) a = tA S t * algebraMap S (Algebra.adjoin S {t}) b :=
+        Subtype.ext (by simpa [tA] using ht.symm)
+      rw [this]
+      exact Ideal.mul_mem_left _ _ hb'
+    have hp : (Ideal.comap (algebraMap S (Algebra.adjoin S {t})) q) = maximalIdeal S :=
+      eq_maximalIdeal_of_prime_mem hdim hab ha0 _ ha' hb'
+    rw [Q, Ideal.map_le_iff_le_comap, J, Ideal.map_le_iff_le_comap]
+    intro z hz
+    have : z ∈ Ideal.comap (algebraMap S (Algebra.adjoin S {t})) q := by rw [hp]; exact hz
+    rw [Ideal.mem_comap] at this ⊢
+    rw [Ideal.mem_comap, psi_C]
+    exact this
+
+end
+
+end Ring
+
+
+
+/-- **EXTERNAL** (Auslander–Buchsbaum; Stacks 0AFT / Mathlib-in-progress
+`IsRegularLocalRing.uniqueFactorizationMonoid`, `StacksDraft.RingTheory.RegularLocalRing.UniqueFactorization`
+on newer `stacks-project` revisions than the one pinned here): a regular local ring is a UFD.
+Intended proof: induction on the dimension via `x ∈ 𝔪 ∖ 𝔪²` prime and `R[1/x]` UFD (Nagata's criterion). -/
+theorem uniqueFactorizationMonoid_of_isRegularLocalRing (R : Type*) [CommRing R] [IsDomain R]
+    [IsLocalRing R] [IsRegularLocalRing R] : UniqueFactorizationMonoid R :=
+  IsRegularLocalRing.uniqueFactorizationMonoid R
+
+universe u v
+
+theorem exists_local_pencil {S : Type u} [CommRing S] [IsDomain S] [IsLocalRing S]
+    [UniqueFactorizationMonoid S] [IsNoetherianRing S] {K : Type v} [Field K] [Algebra S K]
+    [IsFractionRing S K] (hdim : ringKrullDim S = 2) (t : K)
+    (h1 : t ∉ Set.range (algebraMap S K)) (h2 : t⁻¹ ∉ Set.range (algebraMap S K)) :
+    ∃ (D : Type v) (_ : CommRing D) (_ : IsDomain D) (_ : IsLocalRing D) (_ : IsNoetherianRing D)
+      (_ : Algebra S D) (_ : Algebra D K) (_ : IsScalarTower S D K) (_ : IsFractionRing D K)
+      (_ : IsLocalHom (algebraMap S D)), ringKrullDim D = 1 ∧
+      ∃ τ : D, algebraMap D K τ = t ∧
+        ∀ P : Polynomial S, (∃ i, IsUnit (P.coeff i)) → IsUnit (Polynomial.aeval τ P) := by
+  obtain ⟨a, b, hab, ha, hb, ha0, hb0, ht⟩ := exists_lowest_terms t h1 h2
+  let A : Subalgebra S K := Algebra.adjoin S {t}
+  haveI : Algebra.FiniteType S A := (Subalgebra.fg_iff_finiteType _).1 ⟨{t}, by simp [A]⟩
+  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing S A
+  haveI : IsFractionRing A K := inferInstance
+  let Qi : Ideal A := Q (S := S) t
+  haveI hQp : Qi.IsPrime := Q_isPrime hab hb0 ha hb ht
+  let D := Localization.AtPrime Qi
+  haveI : IsNoetherianRing D := IsLocalization.isNoetherianRing Qi.primeCompl D inferInstance
+  have hu : ∀ y : Qi.primeCompl, IsUnit (algebraMap A K y) := fun y => by
+    refine IsUnit.mk0 _ ?_
+    intro h0
+    have : (y : A) = 0 := Subtype.ext (by simpa using h0)
+    exact y.2 (this ▸ Qi.zero_mem)
+  letI algDK : Algebra D K := (IsLocalization.lift hu : D →+* K).toAlgebra
+  have hlift : ∀ x : A, algebraMap D K (algebraMap A D x) = algebraMap A K x := fun x =>
+    IsLocalization.lift_eq hu x
+  haveI : IsScalarTower A D K := IsScalarTower.of_algebraMap_eq fun x => (hlift x).symm
+  haveI : IsScalarTower S D K := by
+    refine IsScalarTower.of_algebraMap_eq fun z => ?_
+    rw [IsScalarTower.algebraMap_apply S A D, hlift]; rfl
+  haveI : IsFractionRing D K :=
+    IsFractionRing.isFractionRing_of_isDomain_of_isLocalization Qi.primeCompl D K
+  refine ⟨D, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, algDK,
+    inferInstance, inferInstance, ?_, ?_, algebraMap A D (tA S t), ?_, ?_⟩
+  · -- local hom
+    refine ⟨fun z hz => ?_⟩
+    rw [IsScalarTower.algebraMap_apply S A D,
+      IsLocalization.AtPrime.isUnit_to_map_iff D Qi] at hz
+    by_contra hnu
+    exact hz (algebraMap_mem_Q hab hb0 ha hb ht (IsLocalRing.mem_maximalIdeal _ |>.2 hnu))
+  · -- dimension
+    rw [IsLocalization.AtPrime.ringKrullDim_eq_height Qi D]
+    have hle : Qi.height ≤ 1 :=
+      Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes _ Qi
+        (Q_mem_minimalPrimes hab hb0 ha hb ht hdim ha0)
+    have hge : 1 ≤ Qi.height := by
+      have h3 : (⊥ : Ideal A).height + 1 ≤ Qi.height :=
+        Ideal.height_add_one_le_of_lt_of_isPrime
+          (bot_lt_iff_ne_bot.2 (Q_ne_bot hab hb0 ha hb ht ha0))
+      rwa [Ideal.height_bot, zero_add] at h3
+    have : Qi.height = 1 := le_antisymm hle hge
+    rw [this]; rfl
+  · rw [hlift]; rfl
+  · intro P hP
+    have : Polynomial.aeval (algebraMap A D (tA S t)) P = algebraMap A D (psi S t P) :=
+      Polynomial.aeval_algebraMap_apply D (tA S t) P
+    rw [this, IsLocalization.AtPrime.isUnit_to_map_iff D Qi]
+    exact psi_notMem_Q hab hb0 ha hb ht P hP
+
+end KLOS.Abh.PL
+end

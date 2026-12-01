@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge.Ore.Fast",
+  "solution_module": "LeanEval.Ore.SolutionConditional",
+  "theorem_names": [
+    "ore_conjecture"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

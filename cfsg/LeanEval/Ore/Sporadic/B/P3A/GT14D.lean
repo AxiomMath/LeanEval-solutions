@@ -1,0 +1,33 @@
+module
+
+import CFSG.Certificates.Kernel.Common.Eval
+meta import CFSG.Certificates.Kernel.BabyMonster.Twin
+public import LeanEval.Ore.Sporadic.B.P3A.TreeBaseD
+
+#kc_eval CFSG.KC.BM.P3A TU14_2 CFSG.KC.BM.Twin.prod 4370 0 0 GC DI
+#kc_eval CFSG.KC.BM.P3A TU14_3 CFSG.KC.BM.Twin.prod 4370 0 0 TU14_2 DI
+#kc_eval CFSG.KC.BM.P3A TU14_4 CFSG.KC.BM.Twin.prod 4370 0 0 TU14_3 GC
+#kc_eval CFSG.KC.BM.P3A TU14_5 CFSG.KC.BM.Twin.prod 4370 0 0 TU14_4 DI
+#kc_eval CFSG.KC.BM.P3A TU14_6 CFSG.KC.BM.Twin.prod 4370 0 0 TU14_5 DI
+#kc_eval CFSG.KC.BM.P3A TU14_7 CFSG.KC.BM.Twin.prod 4370 0 0 TU14_6 DI
+#kc_eval CFSG.KC.BM.P3A TU14_8 CFSG.KC.BM.Twin.prod 4370 0 0 TU14_7 GC
+#kc_eval CFSG.KC.BM.P3A TU14_9 CFSG.KC.BM.Twin.prod 4370 0 0 TU14_8 DI
+#kc_eval CFSG.KC.BM.P3A TU14_10 CFSG.KC.BM.Twin.prod 4370 0 0 TU14_9 DI
+#kc_eval CFSG.KC.BM.P3A TU14_11 CFSG.KC.BM.Twin.prod 4370 0 0 TU14_10 GD
+#kc_eval CFSG.KC.BM.P3A TU14_12 CFSG.KC.BM.Twin.prod 4370 0 0 TU14_11 DI
+#kc_eval CFSG.KC.BM.P3A TU14_13 CFSG.KC.BM.Twin.prod 4370 0 0 TU14_12 GC
+#kc_eval CFSG.KC.BM.P3A TV14_2 CFSG.KC.BM.Twin.prod 4370 0 0 GD GC
+#kc_eval CFSG.KC.BM.P3A TV14_3 CFSG.KC.BM.Twin.prod 4370 0 0 TV14_2 GD
+#kc_eval CFSG.KC.BM.P3A TV14_4 CFSG.KC.BM.Twin.prod 4370 0 0 TV14_3 GC
+#kc_eval CFSG.KC.BM.P3A TV14_5 CFSG.KC.BM.Twin.prod 4370 0 0 TV14_4 GC
+#kc_eval CFSG.KC.BM.P3A TV14_6 CFSG.KC.BM.Twin.prod 4370 0 0 TV14_5 GD
+#kc_eval CFSG.KC.BM.P3A PU14_q1 CFSG.KC.BM.Twin.prod 4370 0 0 TU14_13 TU14_13
+#kc_eval CFSG.KC.BM.P3A PU14_q2 CFSG.KC.BM.Twin.prod 4370 0 0 PU14_q1 PU14_q1
+#kc_eval CFSG.KC.BM.P3A PV14_q1 CFSG.KC.BM.Twin.prod 4370 0 0 TV14_6 TV14_6
+#kc_eval CFSG.KC.BM.P3A PV14_q2 CFSG.KC.BM.Twin.prod 4370 0 0 PV14_q1 PV14_q1
+#kc_eval CFSG.KC.BM.P3A PV14_q3 CFSG.KC.BM.Twin.prod 4370 0 0 PV14_q2 PV14_q2
+#kc_eval CFSG.KC.BM.P3A PV14_a0 CFSG.KC.BM.Twin.prod 4370 0 0 TV14_6 PV14_q1
+#kc_eval CFSG.KC.BM.P3A PV14_a1 CFSG.KC.BM.Twin.prod 4370 0 0 PV14_a0 PV14_q2
+#kc_eval CFSG.KC.BM.P3A PV14_a2 CFSG.KC.BM.Twin.prod 4370 0 0 PV14_a1 PV14_q3
+#kc_eval CFSG.KC.BM.P3A QG14 CFSG.KC.BM.Twin.prod 4370 0 0 PU14_q2 PV14_a2
+#kc_eval CFSG.KC.BM.P3A QGA14 CFSG.KC.BM.Twin.prod 4370 0 0 QG14 CFSG.KC.BM.Seeds.A1

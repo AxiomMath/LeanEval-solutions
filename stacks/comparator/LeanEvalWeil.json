@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge.Weil.Clean",
+  "solution_module": "LeanEval.Weil.Solution",
+  "theorem_names": [
+    "weil_conjectures"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge.FiveTransitive.Clean",
+  "solution_module": "LeanEval.FiveTransitive.Solution",
+  "theorem_names": [
+    "five_transitive_card_classification"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

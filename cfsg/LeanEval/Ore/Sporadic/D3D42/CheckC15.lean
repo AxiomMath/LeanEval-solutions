@@ -1,0 +1,14 @@
+module
+
+public import LeanEval.Ore.Sporadic.D3D42.Data
+public import LeanEval.Ore.Sporadic.D3D42.ClassSplit
+
+public section
+
+namespace CFSG.LeanEval.Ore.CertKit.D3D42
+
+-- Expensive: kernel-checked `decide`/`rfl` evaluation of a large certificate (exceeds the default heartbeat limit).
+set_option maxHeartbeats 0 in
+theorem classOK_15 : data.classOK 15 = true := by decide +kernel
+
+end CFSG.LeanEval.Ore.CertKit.D3D42

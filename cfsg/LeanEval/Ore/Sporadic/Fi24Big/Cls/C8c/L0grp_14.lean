@@ -1,0 +1,98 @@
+module
+
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_560
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_561
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_562
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_563
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_564
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_565
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_566
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_567
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_568
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_569
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_570
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_571
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_572
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_573
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_574
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_575
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_576
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_577
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_578
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_579
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_580
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_581
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_582
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_583
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_584
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_585
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_586
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_587
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_588
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_589
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_590
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_591
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_592
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_593
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_594
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_595
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_596
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_597
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_598
+public import LeanEval.Ore.Sporadic.Fi24Big.Cls.C8c.L0_599
+
+public section
+
+namespace CFSG.LeanEval.Ore.Fi24S
+
+open CFSG.LeanEval.Ore.CertKitBig
+
+set_option maxRecDepth 100000
+-- Expensive: kernel-checked `decide`/`rfl` evaluation of a large certificate (exceeds the default heartbeat limit).
+set_option maxHeartbeats 0
+
+theorem C8c_lv0_g14 : ∀ j, 560 ≤ j → j < 600 → (((C8c_cfg.Ts 0 C8c_cfg.E.idC).drop (j * 203)).take 203).all (okT C8c_cfg (C8c_A 0) 0) = true := by
+  intro j h1 h2
+  interval_cases j
+  · exact C8c_lv0_c560
+  · exact C8c_lv0_c561
+  · exact C8c_lv0_c562
+  · exact C8c_lv0_c563
+  · exact C8c_lv0_c564
+  · exact C8c_lv0_c565
+  · exact C8c_lv0_c566
+  · exact C8c_lv0_c567
+  · exact C8c_lv0_c568
+  · exact C8c_lv0_c569
+  · exact C8c_lv0_c570
+  · exact C8c_lv0_c571
+  · exact C8c_lv0_c572
+  · exact C8c_lv0_c573
+  · exact C8c_lv0_c574
+  · exact C8c_lv0_c575
+  · exact C8c_lv0_c576
+  · exact C8c_lv0_c577
+  · exact C8c_lv0_c578
+  · exact C8c_lv0_c579
+  · exact C8c_lv0_c580
+  · exact C8c_lv0_c581
+  · exact C8c_lv0_c582
+  · exact C8c_lv0_c583
+  · exact C8c_lv0_c584
+  · exact C8c_lv0_c585
+  · exact C8c_lv0_c586
+  · exact C8c_lv0_c587
+  · exact C8c_lv0_c588
+  · exact C8c_lv0_c589
+  · exact C8c_lv0_c590
+  · exact C8c_lv0_c591
+  · exact C8c_lv0_c592
+  · exact C8c_lv0_c593
+  · exact C8c_lv0_c594
+  · exact C8c_lv0_c595
+  · exact C8c_lv0_c596
+  · exact C8c_lv0_c597
+  · exact C8c_lv0_c598
+  · exact C8c_lv0_c599
+
+end CFSG.LeanEval.Ore.Fi24S

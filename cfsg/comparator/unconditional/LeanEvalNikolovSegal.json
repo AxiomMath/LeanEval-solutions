@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge.NikolovSegal.Clean",
+  "solution_module": "LeanEval.NikolovSegal.Solution",
+  "theorem_names": [
+    "nikolov_segal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

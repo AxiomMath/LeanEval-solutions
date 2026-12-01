@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Chowla.Clean",
+  "solution_module": "LeanEval.Chowla.Solution",
+  "theorem_names": [
+    "ChowlaAndTwinPrimeOverFqT.theorem_1_1",
+    "ChowlaAndTwinPrimeOverFqT.theorem_1_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

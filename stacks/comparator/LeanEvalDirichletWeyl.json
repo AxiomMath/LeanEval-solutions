@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge.DirichletWeyl.Clean",
+  "solution_module": "LeanEval.DirichletWeyl.Solution",
+  "theorem_names": [
+    "corollary_1_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

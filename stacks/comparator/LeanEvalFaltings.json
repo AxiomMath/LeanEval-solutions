@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Faltings.Clean",
+  "solution_module": "LeanEval.Faltings.Solution",
+  "theorem_names": [
+    "LeanEval.AlgebraicGeometry.Faltings.finite_setOf_place_notMem",
+    "LeanEval.AlgebraicGeometry.Faltings.faltings"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

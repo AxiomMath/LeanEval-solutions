@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge.AbsoluteProfiniteRigidity.Fast",
+  "solution_module": "LeanEval.AbsoluteProfiniteRigidity.SolutionConditional",
+  "theorem_names": [
+    "theorem_7_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

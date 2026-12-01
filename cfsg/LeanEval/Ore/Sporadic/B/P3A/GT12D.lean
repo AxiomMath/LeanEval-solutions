@@ -1,0 +1,32 @@
+module
+
+import CFSG.Certificates.Kernel.Common.Eval
+meta import CFSG.Certificates.Kernel.BabyMonster.Twin
+public import LeanEval.Ore.Sporadic.B.P3A.TreeBaseD
+
+#kc_eval CFSG.KC.BM.P3A TU12_2 CFSG.KC.BM.Twin.prod 4370 0 0 DI DI
+#kc_eval CFSG.KC.BM.P3A TU12_3 CFSG.KC.BM.Twin.prod 4370 0 0 TU12_2 DI
+#kc_eval CFSG.KC.BM.P3A TU12_4 CFSG.KC.BM.Twin.prod 4370 0 0 TU12_3 DI
+#kc_eval CFSG.KC.BM.P3A TU12_5 CFSG.KC.BM.Twin.prod 4370 0 0 TU12_4 DI
+#kc_eval CFSG.KC.BM.P3A TU12_6 CFSG.KC.BM.Twin.prod 4370 0 0 TU12_5 DI
+#kc_eval CFSG.KC.BM.P3A TU12_7 CFSG.KC.BM.Twin.prod 4370 0 0 TU12_6 GC
+#kc_eval CFSG.KC.BM.P3A TV12_2 CFSG.KC.BM.Twin.prod 4370 0 0 GC GD
+#kc_eval CFSG.KC.BM.P3A TV12_3 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_2 GD
+#kc_eval CFSG.KC.BM.P3A TV12_4 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_3 GC
+#kc_eval CFSG.KC.BM.P3A TV12_5 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_4 DI
+#kc_eval CFSG.KC.BM.P3A TV12_6 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_5 DI
+#kc_eval CFSG.KC.BM.P3A TV12_7 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_6 GC
+#kc_eval CFSG.KC.BM.P3A TV12_8 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_7 GD
+#kc_eval CFSG.KC.BM.P3A TV12_9 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_8 GD
+#kc_eval CFSG.KC.BM.P3A TV12_10 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_9 GD
+#kc_eval CFSG.KC.BM.P3A TV12_11 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_10 GC
+#kc_eval CFSG.KC.BM.P3A TV12_12 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_11 GD
+#kc_eval CFSG.KC.BM.P3A TV12_13 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_12 GD
+#kc_eval CFSG.KC.BM.P3A PU12_q1 CFSG.KC.BM.Twin.prod 4370 0 0 TU12_7 TU12_7
+#kc_eval CFSG.KC.BM.P3A PU12_a0 CFSG.KC.BM.Twin.prod 4370 0 0 TU12_7 PU12_q1
+#kc_eval CFSG.KC.BM.P3A PV12_q1 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_13 TV12_13
+#kc_eval CFSG.KC.BM.P3A PV12_q2 CFSG.KC.BM.Twin.prod 4370 0 0 PV12_q1 PV12_q1
+#kc_eval CFSG.KC.BM.P3A PV12_a0 CFSG.KC.BM.Twin.prod 4370 0 0 TV12_13 PV12_q1
+#kc_eval CFSG.KC.BM.P3A PV12_a1 CFSG.KC.BM.Twin.prod 4370 0 0 PV12_a0 PV12_q2
+#kc_eval CFSG.KC.BM.P3A QG12 CFSG.KC.BM.Twin.prod 4370 0 0 PU12_a0 PV12_a1
+#kc_eval CFSG.KC.BM.P3A QGA12 CFSG.KC.BM.Twin.prod 4370 0 0 QG12 CFSG.KC.BM.Seeds.A1

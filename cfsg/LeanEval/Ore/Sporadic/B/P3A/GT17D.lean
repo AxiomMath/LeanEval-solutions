@@ -1,0 +1,31 @@
+module
+
+import CFSG.Certificates.Kernel.Common.Eval
+meta import CFSG.Certificates.Kernel.BabyMonster.Twin
+public import LeanEval.Ore.Sporadic.B.P3A.TreeBaseD
+
+#kc_eval CFSG.KC.BM.P3A TU17_2 CFSG.KC.BM.Twin.prod 4370 0 0 GD GD
+#kc_eval CFSG.KC.BM.P3A TU17_3 CFSG.KC.BM.Twin.prod 4370 0 0 TU17_2 GD
+#kc_eval CFSG.KC.BM.P3A TU17_4 CFSG.KC.BM.Twin.prod 4370 0 0 TU17_3 GD
+#kc_eval CFSG.KC.BM.P3A TU17_5 CFSG.KC.BM.Twin.prod 4370 0 0 TU17_4 GD
+#kc_eval CFSG.KC.BM.P3A TU17_6 CFSG.KC.BM.Twin.prod 4370 0 0 TU17_5 GD
+#kc_eval CFSG.KC.BM.P3A TU17_7 CFSG.KC.BM.Twin.prod 4370 0 0 TU17_6 GD
+#kc_eval CFSG.KC.BM.P3A TU17_8 CFSG.KC.BM.Twin.prod 4370 0 0 TU17_7 GD
+#kc_eval CFSG.KC.BM.P3A TU17_9 CFSG.KC.BM.Twin.prod 4370 0 0 TU17_8 DI
+#kc_eval CFSG.KC.BM.P3A TU17_10 CFSG.KC.BM.Twin.prod 4370 0 0 TU17_9 GC
+#kc_eval CFSG.KC.BM.P3A TV17_2 CFSG.KC.BM.Twin.prod 4370 0 0 DI DI
+#kc_eval CFSG.KC.BM.P3A TV17_3 CFSG.KC.BM.Twin.prod 4370 0 0 TV17_2 DI
+#kc_eval CFSG.KC.BM.P3A TV17_4 CFSG.KC.BM.Twin.prod 4370 0 0 TV17_3 DI
+#kc_eval CFSG.KC.BM.P3A TV17_5 CFSG.KC.BM.Twin.prod 4370 0 0 TV17_4 GC
+#kc_eval CFSG.KC.BM.P3A TV17_6 CFSG.KC.BM.Twin.prod 4370 0 0 TV17_5 GD
+#kc_eval CFSG.KC.BM.P3A PU17_q1 CFSG.KC.BM.Twin.prod 4370 0 0 TU17_10 TU17_10
+#kc_eval CFSG.KC.BM.P3A PU17_q2 CFSG.KC.BM.Twin.prod 4370 0 0 PU17_q1 PU17_q1
+#kc_eval CFSG.KC.BM.P3A PU17_a0 CFSG.KC.BM.Twin.prod 4370 0 0 PU17_q1 PU17_q2
+#kc_eval CFSG.KC.BM.P3A PV17_q1 CFSG.KC.BM.Twin.prod 4370 0 0 TV17_6 TV17_6
+#kc_eval CFSG.KC.BM.P3A PV17_q2 CFSG.KC.BM.Twin.prod 4370 0 0 PV17_q1 PV17_q1
+#kc_eval CFSG.KC.BM.P3A PV17_q3 CFSG.KC.BM.Twin.prod 4370 0 0 PV17_q2 PV17_q2
+#kc_eval CFSG.KC.BM.P3A PV17_a0 CFSG.KC.BM.Twin.prod 4370 0 0 TV17_6 PV17_q1
+#kc_eval CFSG.KC.BM.P3A PV17_a1 CFSG.KC.BM.Twin.prod 4370 0 0 PV17_a0 PV17_q2
+#kc_eval CFSG.KC.BM.P3A PV17_a2 CFSG.KC.BM.Twin.prod 4370 0 0 PV17_a1 PV17_q3
+#kc_eval CFSG.KC.BM.P3A QG17 CFSG.KC.BM.Twin.prod 4370 0 0 PU17_a0 PV17_a2
+#kc_eval CFSG.KC.BM.P3A QGA17 CFSG.KC.BM.Twin.prod 4370 0 0 QG17 CFSG.KC.BM.Seeds.A1

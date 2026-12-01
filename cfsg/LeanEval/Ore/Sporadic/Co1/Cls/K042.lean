@@ -1,0 +1,47 @@
+module
+
+public import LeanEval.Ore.Sporadic.Co1.Cls.D042
+public import LeanEval.Ore.Sporadic.Co1.Cls.L042_0
+public import LeanEval.Ore.Sporadic.Co1.Cls.L042_1
+public import LeanEval.Ore.Sporadic.Co1.Cls.L042_2
+public import LeanEval.Ore.Sporadic.Co1.Cls.L042_3
+import CFSG.Certificates.Kernel.Common.Harness
+
+public section
+
+set_option maxRecDepth 400000
+-- Expensive: kernel-checked `decide`/`rfl` evaluation of a large certificate (exceeds the default heartbeat limit).
+set_option maxHeartbeats 0
+
+namespace CFSG.LeanEval.Ore.Co1S.C042
+
+open CFSG.Sporadic.Co1Schreier CFSG.HardMathSupport.Dickson.I271.TabCo1 CFSG.KC.Co1B CFSG.KC.Co1F2
+  CFSG.KC.M1F2
+
+theorem lvl0 : levelP n (tlP r.pk n) T0 T1 T2 base conds cnts 0 = true :=
+  levelP_of_chunks (by quickRfl) ch0_0 ch0_1 ch0_2 ch0_3 (by quickRfl)
+
+theorem lvl1 : levelP n (tlP r.pk n) T0 T1 T2 base conds cnts 1 = true :=
+  levelP_of_chunks (by quickRfl) ch1_0 ch1_1 ch1_2 ch1_3 (by quickRfl)
+
+theorem hl : ∀ i < base.length, levelP n (tlP r.pk n) T0 T1 T2 base conds cnts i = true := by
+  intro i hi
+  have h : i < 2 := by simpa [base] using hi
+  interval_cases i
+  exacts [lvl0, lvl1]
+
+theorem cert : ClassCert cd := by
+  have hT' := hT
+  simp only [Bool.and_eq_true, beq_iff_eq] at hT'
+  have hs := class_sound (x := x) (y := y) (r := r) n hT'.1.1 hT'.1.2 hT'.2 (base := base) (conds := conds) (cnts := cnts)
+    (span := span) (comb := comb) (Nat.eq_of_beq_eq_true wit) (by decide) (by decide) hl spn
+  refine ⟨hs.1, hs.2.trans (by decide), ?_, ?_⟩
+  · exact orderOf_of_pk r n pv (by decide) prm ordc
+  · intro p hp
+    have hp' : p ∈ sig := hp
+    simp only [sig, List.mem_cons, List.not_mem_nil, or_false] at hp'
+    rcases hp' with h | h
+    · subst h; exact sg0
+    · subst h; exact sg1
+
+end CFSG.LeanEval.Ore.Co1S.C042

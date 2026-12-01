@@ -1,0 +1,5 @@
+The files under this directory are vendored from the Weil project of AxiomMath
+(https://github.com/AxiomMath/Weil), by the Weil project authors, licensed under the Apache
+License 2.0 (see LICENSE in this directory). Modifications: import paths changed, the `weil`
+blueprint tag attribute and its uses removed, and file-level `set_option` lines added; see each
+file's header for its source file.

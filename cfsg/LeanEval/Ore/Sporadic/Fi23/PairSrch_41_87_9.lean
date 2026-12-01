@@ -1,0 +1,19 @@
+module
+
+public import LeanEval.Ore.Sporadic.Fi23.BigAsm
+
+set_option maxRecDepth 100000
+-- Expensive: kernel-checked `decide`/`rfl` evaluation of a large certificate (exceeds the default heartbeat limit).
+set_option maxHeartbeats 0
+
+public noncomputable section
+
+namespace CFSG.LeanEval.Ore.Fi23S.Asm
+
+open Wit CFSG.LeanEval.Ore.CertKitBig
+
+/-- Fi23 pair search chunk: classes 41, 87, candidates [9000, 10000) (generated) -/
+theorem sc_41_87_9 : ((((cfgP ⟨41, by decide⟩ ⟨87, by decide⟩).Ts 0 []).drop (1000 * 9)).take 1000).all
+    (fun t => (cfgP ⟨41, by decide⟩ ⟨87, by decide⟩).subT 5 0 [] t == 0) = true := by decide +kernel
+
+end CFSG.LeanEval.Ore.Fi23S.Asm

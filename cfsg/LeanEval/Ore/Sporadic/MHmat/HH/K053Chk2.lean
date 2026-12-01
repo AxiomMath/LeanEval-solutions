@@ -1,0 +1,61 @@
+module
+
+public import LeanEval.Ore.Sporadic.MHmat.HH.K053Data
+
+public section
+
+namespace CFSG.LeanEval.Ore.M.Hmat.K053
+
+open CFSG.LeanEval.Ore.Sporadic.Local.XCalc CFSG.LeanEval.Ore.M
+
+set_option maxRecDepth 100000
+
+theorem hfix_8 : (mulN gTM qTM (fN 8) (actSWT gTM qTM iTM iiTM (XData.wordC x y) (invN gTM qTM (fN 8)))).1 = 0 := by
+  decide +kernel
+
+theorem hfix_9 : (mulN gTM qTM (fN 9) (actSWT gTM qTM iTM iiTM (XData.wordC x y) (invN gTM qTM (fN 9)))).1 = 0 := by
+  decide +kernel
+
+theorem hred_0 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 0)) (2 ^ 0, false)) (invN gTM qTM (eRed 0))).1 = (XData.uprodT gTM qTM uN (aRed 0)).1 := by
+  decide +kernel
+
+theorem hred_1 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 1)) (2 ^ 1, false)) (invN gTM qTM (eRed 1))).1 = (XData.uprodT gTM qTM uN (aRed 1)).1 := by
+  decide +kernel
+
+theorem hred_2 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 2)) (2 ^ 2, false)) (invN gTM qTM (eRed 2))).1 = (XData.uprodT gTM qTM uN (aRed 2)).1 := by
+  decide +kernel
+
+theorem hred_3 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 3)) (2 ^ 3, false)) (invN gTM qTM (eRed 3))).1 = (XData.uprodT gTM qTM uN (aRed 3)).1 := by
+  decide +kernel
+
+theorem hred_4 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 4)) (2 ^ 4, false)) (invN gTM qTM (eRed 4))).1 = (XData.uprodT gTM qTM uN (aRed 4)).1 := by
+  decide +kernel
+
+theorem hred_5 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 5)) (2 ^ 5, false)) (invN gTM qTM (eRed 5))).1 = (XData.uprodT gTM qTM uN (aRed 5)).1 := by
+  decide +kernel
+
+theorem hred_6 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 6)) (2 ^ 6, false)) (invN gTM qTM (eRed 6))).1 = (XData.uprodT gTM qTM uN (aRed 6)).1 := by
+  decide +kernel
+
+theorem hred_7 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 7)) (2 ^ 7, false)) (invN gTM qTM (eRed 7))).1 = (XData.uprodT gTM qTM uN (aRed 7)).1 := by
+  decide +kernel
+
+theorem hred_8 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 8)) (2 ^ 8, false)) (invN gTM qTM (eRed 8))).1 = (XData.uprodT gTM qTM uN (aRed 8)).1 := by
+  decide +kernel
+
+theorem hred_9 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 9)) (2 ^ 9, false)) (invN gTM qTM (eRed 9))).1 = (XData.uprodT gTM qTM uN (aRed 9)).1 := by
+  decide +kernel
+
+theorem hred_10 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 10)) (2 ^ 10, false)) (invN gTM qTM (eRed 10))).1 = (XData.uprodT gTM qTM uN (aRed 10)).1 := by
+  decide +kernel
+
+theorem hred_11 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 11)) (2 ^ 11, false)) (invN gTM qTM (eRed 11))).1 = (XData.uprodT gTM qTM uN (aRed 11)).1 := by
+  decide +kernel
+
+theorem hred_12 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 12)) (2 ^ 12, false)) (invN gTM qTM (eRed 12))).1 = (XData.uprodT gTM qTM uN (aRed 12)).1 := by
+  decide +kernel
+
+theorem hred_13 : (mulN gTM qTM (mulN gTM qTM (actSWT gTM qTM iTM iiTM (XData.invSW (XData.wordC x y)) (eRed 13)) (2 ^ 13, false)) (invN gTM qTM (eRed 13))).1 = (XData.uprodT gTM qTM uN (aRed 13)).1 := by
+  decide +kernel
+
+end CFSG.LeanEval.Ore.M.Hmat.K053

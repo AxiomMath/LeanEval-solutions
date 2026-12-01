@@ -1,0 +1,6 @@
+The Lean files under LeanEval/Weil/WeilDraft/ are vendored from the Weil project of AxiomMath
+(https://github.com/AxiomMath/Weil), licensed under the Apache License 2.0 (see LICENSE in this
+directory). They were modified for this repository: module paths prefixed with `LeanEval.Weil.`,
+`StacksDraft.*` imports renamed to `StacksFrontier.*`, the `weil` blueprint-tag attribute removed,
+file-level `set_option` lines added, and small proof adjustments for the Mathlib 56a00585 /
+Stacks c496df0d API.

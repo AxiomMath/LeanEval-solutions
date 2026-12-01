@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge.KollarLieblichOlssonSawin.Clean",
+  "solution_module": "LeanEval.KollarLieblichOlssonSawin.Solution",
+  "theorem_names": [
+    "kollar_lieblich_olsson_sawin"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

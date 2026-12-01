@@ -1,0 +1,85 @@
+module
+
+public import LeanEval.DirichletWeyl.WeylBoundDraft.HyperbolicQuotient
+
+set_option maxSynthPendingDepth 3
+
+@[expose] public section
+
+noncomputable section
+namespace DirichletWeylBound.RationalCommensuratorSubgroup
+open Matrix Matrix.SpecialLinearGroup CongruenceSubgroup HyperbolicQuotient
+open scoped MatrixGroups Pointwise
+
+/-- The literal real matrix associated to a rational commensurator. -/
+def real (g : GL (Fin 2) ℚ) : GL (Fin 2) ℝ := g.map (Rat.castHom ℝ)
+
+/-- Integral matrices in Gamma0 whose conjugate by g inverse is again in Gamma0. -/
+def integral (q : ℕ) (g : GL (Fin 2) ℚ) : Subgroup SL(2,ℤ) :=
+  Gamma0 q ⊓ conjGL (Gamma0 q) (real g⁻¹)
+
+/-- The actual effective intersection subgroup acting on the original quotient domain. -/
+def subgroup (q : ℕ) (g : GL (Fin 2) ℚ) : Subgroup (effectiveGamma0 q) :=
+  ((integral q g).map effectiveProjection).comap (effectiveGamma0 q).subtype
+
+instance integral_finiteIndex (q : ℕ) [NeZero q] (g : GL (Fin 2) ℚ) :
+    (integral q g).FiniteIndex := by
+  have : (conjGL (Gamma0 q) (real g⁻¹)).FiniteIndex :=
+    ((Gamma0_is_congruence q).conjGL g⁻¹).finiteIndex
+  exact inferInstanceAs ((Gamma0 q ⊓ conjGL (Gamma0 q) (real g⁻¹)).FiniteIndex)
+
+instance subgroup_finiteIndex (q : ℕ) [NeZero q] (g : GL (Fin 2) ℚ) :
+    (subgroup q g).FiniteIndex := by
+  have : ((integral q g).map effectiveProjection).FiniteIndex :=
+    ⟨fun h => (integral_finiteIndex q g).index_ne_zero
+      (Nat.eq_zero_of_zero_dvd (h ▸ Subgroup.index_map_dvd _ effectiveProjection_surjective))⟩
+  exact Subgroup.instFiniteIndex_subgroupOf _ _
+
+/-- Each actual effective intersection element has an integral Gamma0 conjugate. -/
+theorem conjugate_lift (q : ℕ) (g : GL (Fin 2) ℚ) (k : subgroup q g) :
+    ∃ b : Gamma0 q, ∀ z : UpperHalfPlane,
+      k • (real g • z) = real g • (gamma0Projection q b • z) := by
+  have hk := k.property
+  change k.val.val ∈ (integral q g).map effectiveProjection at hk
+  obtain ⟨a,ha,he⟩ := hk
+  obtain ⟨b,hb,hbe⟩ := mem_conjGL.mp ha.2
+  have hbR : mapGL ℝ b = (real g)⁻¹ * mapGL ℝ a * real g := by
+    simpa only [real,map_inv,inv_inv,mapGL,MonoidHom.comp_apply,algebraMap_int_eq] using hbe
+  have hm : mapGL ℝ a * real g = real g * mapGL ℝ b := by
+    rw [hbR]
+    simp only [← mul_assoc, mul_inv_cancel, one_mul]
+  refine ⟨⟨b,hb⟩,fun z => ?_⟩
+  change k.val.val • (real g • z) = real g • (gamma0Projection q ⟨b,hb⟩ • z)
+  rw [← he,effectiveProjection_smul,gamma0Projection_smul]
+  change mapGL ℝ a • (real g • z) = real g • (mapGL ℝ b • z)
+  rw [← mul_smul,← mul_smul,hm]
+
+/-- Actual action faithfulness in the nested effective subgroup. -/
+theorem eq_one_of_smul (q : ℕ) (g : GL (Fin 2) ℚ) (k : subgroup q g)
+    (hk : ∀ z : UpperHalfPlane, k • z = z) : k = 1 := by
+  apply Subtype.ext
+  apply Subtype.ext
+  apply Subtype.ext
+  apply Equiv.ext
+  exact hk
+
+/-- The image of the ORIGINAL noncompact domain has disjoint translates under the finite-index
+intersection subgroup. No compact truncation or domain-covering assumption is used. -/
+theorem disjoint_image (q : ℕ) (g : GL (Fin 2) ℚ) (k : subgroup q g) (hk : k ≠ 1) :
+    Disjoint (k • (real g • gamma0Domain q)) (real g • gamma0Domain q) := by
+  obtain ⟨b,hb⟩ := conjugate_lift q g k
+  apply Set.disjoint_left.mpr
+  rintro _ ⟨_,⟨x,hx,rfl⟩,rfl⟩ ⟨y,hy,he⟩
+  have hbx : gamma0Projection q b • x ∈ gamma0Domain q := by
+    change real g • y = k • (real g • x) at he
+    rw [hb x] at he
+    have hxy := (MulAction.injective (real g)) he
+    rwa [← hxy]
+  have hbone := eq_one_of_subgroupDomain (effectiveGamma0 q) (gamma0Projection q b) hx hbx
+  apply hk
+  apply eq_one_of_smul
+  intro z
+  have h := hb ((real g)⁻¹ • z)
+  simpa only [hbone,one_smul,smul_inv_smul] using h
+
+end DirichletWeylBound.RationalCommensuratorSubgroup

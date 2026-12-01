@@ -1,0 +1,25 @@
+module
+
+public import LeanEval.Ore.Sporadic.Ru.Data
+public import LeanEval.Ore.Sporadic.CertKitFast.Decomp
+public import LeanEval.Ore.Sporadic.CertKitFast.ClassChunk
+
+public import LeanEval.Ore.Sporadic.CertKitFast.TsChunk
+
+/-! # Certificate chunk for Rudvalis group Ru
+
+One slice of the kernel-checked certificate used in the Ore argument for Rudvalis group Ru (every element is a commutator, via class-partition / pair-covering data checked by `decide +kernel`; see the group's top-level file and BLUEPRINT.md). This file proves `tsck_0_24`: boolean checks of a fixed range of the generated certificate data; the split into small files keeps each kernel evaluation within memory/time limits. The file is machine generated: no hand-written mathematics.
+-/
+
+public section
+
+namespace CFSG.LeanEval.Ore.CertKitFast.Ru
+
+set_option maxRecDepth 1000000
+
+-- Expensive: kernel-checked `decide`/`rfl` evaluation of a large certificate (exceeds the default heartbeat limit).
+set_option maxHeartbeats 0 in
+theorem tsck_0_24 : data.TsCk 0 (24 * 100) 100 = true := by decide +kernel
+
+
+end CFSG.LeanEval.Ore.CertKitFast.Ru

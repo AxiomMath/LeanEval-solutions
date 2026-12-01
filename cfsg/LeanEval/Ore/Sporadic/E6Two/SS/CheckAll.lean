@@ -1,0 +1,225 @@
+module
+
+public import Mathlib.Tactic.IntervalCases
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckB
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS0
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS1
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS2
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS3
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS4
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS5
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS6
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS7
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS8
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS9
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS10
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS11
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS12
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS13
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS14
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS15
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS16
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS17
+public import LeanEval.Ore.Sporadic.E6Two.SS.CheckS18
+
+public section
+
+namespace CFSG.LeanEval.Ore.E6Two.SSD
+
+theorem par_all : ∀ i < data.m, data.parOK i = true := by
+  intro i hi
+  have hm : data.m = 7 := rfl
+  rw [hm] at hi
+  interval_cases i
+  · exact parOK_0
+  · exact parOK_1
+  · exact parOK_2
+  · exact parOK_3
+  · exact parOK_4
+  · exact parOK_5
+  · exact parOK_6
+
+theorem sch_all : ∀ i < data.m, ∀ k < data.X.length, data.schOK i k = true := by
+  intro i hi k hk
+  have hm : data.m = 7 := rfl
+  have hK : data.X.length = 25 := X_len
+  rw [hm] at hi
+  rw [hK] at hk
+  interval_cases i <;> interval_cases k
+  · exact sch_0_0
+  · exact sch_0_1
+  · exact sch_0_2
+  · exact sch_0_3
+  · exact sch_0_4
+  · exact sch_0_5
+  · exact sch_0_6
+  · exact sch_0_7
+  · exact sch_0_8
+  · exact sch_0_9
+  · exact sch_0_10
+  · exact sch_0_11
+  · exact sch_0_12
+  · exact sch_0_13
+  · exact sch_0_14
+  · exact sch_0_15
+  · exact sch_0_16
+  · exact sch_0_17
+  · exact sch_0_18
+  · exact sch_0_19
+  · exact sch_0_20
+  · exact sch_0_21
+  · exact sch_0_22
+  · exact sch_0_23
+  · exact sch_0_24
+  · exact sch_1_0
+  · exact sch_1_1
+  · exact sch_1_2
+  · exact sch_1_3
+  · exact sch_1_4
+  · exact sch_1_5
+  · exact sch_1_6
+  · exact sch_1_7
+  · exact sch_1_8
+  · exact sch_1_9
+  · exact sch_1_10
+  · exact sch_1_11
+  · exact sch_1_12
+  · exact sch_1_13
+  · exact sch_1_14
+  · exact sch_1_15
+  · exact sch_1_16
+  · exact sch_1_17
+  · exact sch_1_18
+  · exact sch_1_19
+  · exact sch_1_20
+  · exact sch_1_21
+  · exact sch_1_22
+  · exact sch_1_23
+  · exact sch_1_24
+  · exact sch_2_0
+  · exact sch_2_1
+  · exact sch_2_2
+  · exact sch_2_3
+  · exact sch_2_4
+  · exact sch_2_5
+  · exact sch_2_6
+  · exact sch_2_7
+  · exact sch_2_8
+  · exact sch_2_9
+  · exact sch_2_10
+  · exact sch_2_11
+  · exact sch_2_12
+  · exact sch_2_13
+  · exact sch_2_14
+  · exact sch_2_15
+  · exact sch_2_16
+  · exact sch_2_17
+  · exact sch_2_18
+  · exact sch_2_19
+  · exact sch_2_20
+  · exact sch_2_21
+  · exact sch_2_22
+  · exact sch_2_23
+  · exact sch_2_24
+  · exact sch_3_0
+  · exact sch_3_1
+  · exact sch_3_2
+  · exact sch_3_3
+  · exact sch_3_4
+  · exact sch_3_5
+  · exact sch_3_6
+  · exact sch_3_7
+  · exact sch_3_8
+  · exact sch_3_9
+  · exact sch_3_10
+  · exact sch_3_11
+  · exact sch_3_12
+  · exact sch_3_13
+  · exact sch_3_14
+  · exact sch_3_15
+  · exact sch_3_16
+  · exact sch_3_17
+  · exact sch_3_18
+  · exact sch_3_19
+  · exact sch_3_20
+  · exact sch_3_21
+  · exact sch_3_22
+  · exact sch_3_23
+  · exact sch_3_24
+  · exact sch_4_0
+  · exact sch_4_1
+  · exact sch_4_2
+  · exact sch_4_3
+  · exact sch_4_4
+  · exact sch_4_5
+  · exact sch_4_6
+  · exact sch_4_7
+  · exact sch_4_8
+  · exact sch_4_9
+  · exact sch_4_10
+  · exact sch_4_11
+  · exact sch_4_12
+  · exact sch_4_13
+  · exact sch_4_14
+  · exact sch_4_15
+  · exact sch_4_16
+  · exact sch_4_17
+  · exact sch_4_18
+  · exact sch_4_19
+  · exact sch_4_20
+  · exact sch_4_21
+  · exact sch_4_22
+  · exact sch_4_23
+  · exact sch_4_24
+  · exact sch_5_0
+  · exact sch_5_1
+  · exact sch_5_2
+  · exact sch_5_3
+  · exact sch_5_4
+  · exact sch_5_5
+  · exact sch_5_6
+  · exact sch_5_7
+  · exact sch_5_8
+  · exact sch_5_9
+  · exact sch_5_10
+  · exact sch_5_11
+  · exact sch_5_12
+  · exact sch_5_13
+  · exact sch_5_14
+  · exact sch_5_15
+  · exact sch_5_16
+  · exact sch_5_17
+  · exact sch_5_18
+  · exact sch_5_19
+  · exact sch_5_20
+  · exact sch_5_21
+  · exact sch_5_22
+  · exact sch_5_23
+  · exact sch_5_24
+  · exact sch_6_0
+  · exact sch_6_1
+  · exact sch_6_2
+  · exact sch_6_3
+  · exact sch_6_4
+  · exact sch_6_5
+  · exact sch_6_6
+  · exact sch_6_7
+  · exact sch_6_8
+  · exact sch_6_9
+  · exact sch_6_10
+  · exact sch_6_11
+  · exact sch_6_12
+  · exact sch_6_13
+  · exact sch_6_14
+  · exact sch_6_15
+  · exact sch_6_16
+  · exact sch_6_17
+  · exact sch_6_18
+  · exact sch_6_19
+  · exact sch_6_20
+  · exact sch_6_21
+  · exact sch_6_22
+  · exact sch_6_23
+  · exact sch_6_24
+
+end CFSG.LeanEval.Ore.E6Two.SSD

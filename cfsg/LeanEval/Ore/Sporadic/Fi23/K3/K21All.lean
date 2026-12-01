@@ -1,0 +1,461 @@
+module
+
+public import Mathlib.Tactic.IntervalCases
+public import LeanEval.Ore.Sporadic.Fi23.KCover
+public import LeanEval.Ore.Sporadic.Fi23.AData
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_0
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_1
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_2
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_3
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_4
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_5
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_6
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_7
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_8
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_9
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_10
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_11
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_12
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_13
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_14
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_15
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_16
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_17
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_18
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_19
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_20
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_21
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_22
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_23
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_24
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_25
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_26
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_27
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_28
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_29
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_30
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_31
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_32
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_33
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_34
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_35
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_36
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_37
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_38
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_39
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_40
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_41
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_42
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_43
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_44
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_45
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_46
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_47
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_48
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_49
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_50
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_51
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_52
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_53
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_54
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_55
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_56
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_57
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_58
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_59
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_60
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_61
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_62
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_63
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_64
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_65
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_66
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_67
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_68
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_69
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_70
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_71
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_72
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_73
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_74
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_75
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_76
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_77
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_78
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_79
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_80
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_81
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_82
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_83
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_84
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_85
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_86
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_87
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_88
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_89
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_90
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_91
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_92
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_93
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_94
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_95
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_96
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_97
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_98
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_99
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_100
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_101
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_102
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_103
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_104
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_105
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_106
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_107
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_108
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_109
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_110
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_111
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_112
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_113
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_114
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_115
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_116
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_117
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_118
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_119
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_120
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_121
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_122
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_123
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_124
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_125
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_126
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_127
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_128
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_129
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_130
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_131
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_132
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_133
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_134
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_135
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_136
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_137
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_138
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_139
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_140
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_141
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_142
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_143
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_144
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_145
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_146
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_147
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_148
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_149
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_150
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_151
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_152
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_153
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_154
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_155
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_156
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_157
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_158
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_159
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_160
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_161
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_162
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_163
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_164
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_165
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_166
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_167
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_168
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_169
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_170
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_171
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_172
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_173
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_174
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_175
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_176
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_177
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_178
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_179
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_180
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_181
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_182
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_183
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_184
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_185
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_186
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_187
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_188
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_189
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_190
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_191
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_192
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_193
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_194
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_195
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_196
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_197
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_198
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_199
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_200
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_201
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_0_202
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_1_0
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_2_0
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_3_0
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_4_0
+public import LeanEval.Ore.Sporadic.Fi23.K3.K21_5_0
+
+set_option maxRecDepth 100000
+-- Expensive: kernel-checked `decide`/`rfl` evaluation of a large certificate (exceeds the default heartbeat limit).
+set_option maxHeartbeats 0
+
+public noncomputable section
+
+namespace CFSG.LeanEval.Ore.Fi23S
+
+open CFSG.LeanEval.Ore.CertKitBig
+
+theorem hcls_21 : ∀ i < 6, Asm.HclsAt Asm.A (21 : Fin 97) i := by
+  intro i hi
+  interval_cases i
+  · refine Asm.hclsAt_of_cover Asm.A (21 : Fin 97) 0 [(0, 135), (135, 104), (239, 129), (368, 90), (458, 61), (519, 141), (660, 147), (807, 157), (964, 132), (1096, 89), (1185, 161), (1346, 147), (1493, 250), (1743, 143), (1886, 163), (2049, 122), (2171, 87), (2258, 158), (2416, 111), (2527, 125), (2652, 127), (2779, 144), (2923, 97), (3020, 153), (3173, 81), (3254, 97), (3351, 86), (3437, 103), (3540, 156), (3696, 151), (3847, 92), (3939, 102), (4041, 69), (4110, 153), (4263, 73), (4336, 261), (4597, 257), (4854, 209), (5063, 142), (5205, 187), (5392, 210), (5602, 151), (5753, 197), (5950, 152), (6102, 266), (6368, 138), (6506, 135), (6641, 115), (6756, 141), (6897, 104), (7001, 291), (7292, 218), (7510, 97), (7607, 268), (7875, 79), (7954, 160), (8114, 166), (8280, 168), (8448, 155), (8603, 144), (8747, 113), (8860, 206), (9066, 130), (9196, 114), (9310, 108), (9418, 151), (9569, 211), (9780, 148), (9928, 100), (10028, 124), (10152, 137), (10289, 174), (10463, 144), (10607, 172), (10779, 157), (10936, 200), (11136, 133), (11269, 137), (11406, 189), (11595, 162), (11757, 179), (11936, 164), (12100, 174), (12274, 206), (12480, 192), (12672, 127), (12799, 187), (12986, 113), (13099, 211), (13310, 116), (13426, 216), (13642, 110), (13752, 189), (13941, 96), (14037, 232), (14269, 160), (14429, 168), (14597, 166), (14763, 239), (15002, 187), (15189, 102), (15291, 98), (15389, 148), (15537, 120), (15657, 188), (15845, 71), (15916, 175), (16091, 152), (16243, 199), (16442, 201), (16643, 226), (16869, 161), (17030, 95), (17125, 191), (17316, 113), (17429, 99), (17528, 97), (17625, 231), (17856, 195), (18051, 122), (18173, 162), (18335, 112), (18447, 152), (18599, 108), (18707, 193), (18900, 109), (19009, 178), (19187, 144), (19331, 113), (19444, 205), (19649, 282), (19931, 145), (20076, 138), (20214, 182), (20396, 85), (20481, 135), (20616, 123), (20739, 158), (20897, 180), (21077, 143), (21220, 205), (21425, 176), (21601, 204), (21805, 203), (22008, 140), (22148, 257), (22405, 205), (22610, 68), (22678, 225), (22903, 148), (23051, 202), (23253, 181), (23434, 147), (23581, 189), (23770, 125), (23895, 275), (24170, 73), (24243, 167), (24410, 128), (24538, 133), (24671, 223), (24894, 135), (25029, 146), (25175, 272), (25447, 157), (25604, 183), (25787, 117), (25904, 260), (26164, 196), (26360, 187), (26547, 186), (26733, 118), (26851, 172), (27023, 150), (27173, 170), (27343, 129), (27472, 114), (27586, 82), (27668, 190), (27858, 86), (27944, 138), (28082, 232), (28314, 126), (28440, 134), (28574, 144), (28718, 133), (28851, 116), (28967, 278), (29245, 120), (29365, 137), (29502, 127), (29629, 186), (29815, 124), (29939, 161), (30100, 214), (30314, 115), (30429, 180), (30609, 211), (30820, 232), (31052, 121), (31173, 152), (31325, 242), (31567, 104)] (by decide +kernel) ?_
+    intro p hp
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+    rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact k21_0_0
+    · exact k21_0_1
+    · exact k21_0_2
+    · exact k21_0_3
+    · exact k21_0_4
+    · exact k21_0_5
+    · exact k21_0_6
+    · exact k21_0_7
+    · exact k21_0_8
+    · exact k21_0_9
+    · exact k21_0_10
+    · exact k21_0_11
+    · exact k21_0_12
+    · exact k21_0_13
+    · exact k21_0_14
+    · exact k21_0_15
+    · exact k21_0_16
+    · exact k21_0_17
+    · exact k21_0_18
+    · exact k21_0_19
+    · exact k21_0_20
+    · exact k21_0_21
+    · exact k21_0_22
+    · exact k21_0_23
+    · exact k21_0_24
+    · exact k21_0_25
+    · exact k21_0_26
+    · exact k21_0_27
+    · exact k21_0_28
+    · exact k21_0_29
+    · exact k21_0_30
+    · exact k21_0_31
+    · exact k21_0_32
+    · exact k21_0_33
+    · exact k21_0_34
+    · exact k21_0_35
+    · exact k21_0_36
+    · exact k21_0_37
+    · exact k21_0_38
+    · exact k21_0_39
+    · exact k21_0_40
+    · exact k21_0_41
+    · exact k21_0_42
+    · exact k21_0_43
+    · exact k21_0_44
+    · exact k21_0_45
+    · exact k21_0_46
+    · exact k21_0_47
+    · exact k21_0_48
+    · exact k21_0_49
+    · exact k21_0_50
+    · exact k21_0_51
+    · exact k21_0_52
+    · exact k21_0_53
+    · exact k21_0_54
+    · exact k21_0_55
+    · exact k21_0_56
+    · exact k21_0_57
+    · exact k21_0_58
+    · exact k21_0_59
+    · exact k21_0_60
+    · exact k21_0_61
+    · exact k21_0_62
+    · exact k21_0_63
+    · exact k21_0_64
+    · exact k21_0_65
+    · exact k21_0_66
+    · exact k21_0_67
+    · exact k21_0_68
+    · exact k21_0_69
+    · exact k21_0_70
+    · exact k21_0_71
+    · exact k21_0_72
+    · exact k21_0_73
+    · exact k21_0_74
+    · exact k21_0_75
+    · exact k21_0_76
+    · exact k21_0_77
+    · exact k21_0_78
+    · exact k21_0_79
+    · exact k21_0_80
+    · exact k21_0_81
+    · exact k21_0_82
+    · exact k21_0_83
+    · exact k21_0_84
+    · exact k21_0_85
+    · exact k21_0_86
+    · exact k21_0_87
+    · exact k21_0_88
+    · exact k21_0_89
+    · exact k21_0_90
+    · exact k21_0_91
+    · exact k21_0_92
+    · exact k21_0_93
+    · exact k21_0_94
+    · exact k21_0_95
+    · exact k21_0_96
+    · exact k21_0_97
+    · exact k21_0_98
+    · exact k21_0_99
+    · exact k21_0_100
+    · exact k21_0_101
+    · exact k21_0_102
+    · exact k21_0_103
+    · exact k21_0_104
+    · exact k21_0_105
+    · exact k21_0_106
+    · exact k21_0_107
+    · exact k21_0_108
+    · exact k21_0_109
+    · exact k21_0_110
+    · exact k21_0_111
+    · exact k21_0_112
+    · exact k21_0_113
+    · exact k21_0_114
+    · exact k21_0_115
+    · exact k21_0_116
+    · exact k21_0_117
+    · exact k21_0_118
+    · exact k21_0_119
+    · exact k21_0_120
+    · exact k21_0_121
+    · exact k21_0_122
+    · exact k21_0_123
+    · exact k21_0_124
+    · exact k21_0_125
+    · exact k21_0_126
+    · exact k21_0_127
+    · exact k21_0_128
+    · exact k21_0_129
+    · exact k21_0_130
+    · exact k21_0_131
+    · exact k21_0_132
+    · exact k21_0_133
+    · exact k21_0_134
+    · exact k21_0_135
+    · exact k21_0_136
+    · exact k21_0_137
+    · exact k21_0_138
+    · exact k21_0_139
+    · exact k21_0_140
+    · exact k21_0_141
+    · exact k21_0_142
+    · exact k21_0_143
+    · exact k21_0_144
+    · exact k21_0_145
+    · exact k21_0_146
+    · exact k21_0_147
+    · exact k21_0_148
+    · exact k21_0_149
+    · exact k21_0_150
+    · exact k21_0_151
+    · exact k21_0_152
+    · exact k21_0_153
+    · exact k21_0_154
+    · exact k21_0_155
+    · exact k21_0_156
+    · exact k21_0_157
+    · exact k21_0_158
+    · exact k21_0_159
+    · exact k21_0_160
+    · exact k21_0_161
+    · exact k21_0_162
+    · exact k21_0_163
+    · exact k21_0_164
+    · exact k21_0_165
+    · exact k21_0_166
+    · exact k21_0_167
+    · exact k21_0_168
+    · exact k21_0_169
+    · exact k21_0_170
+    · exact k21_0_171
+    · exact k21_0_172
+    · exact k21_0_173
+    · exact k21_0_174
+    · exact k21_0_175
+    · exact k21_0_176
+    · exact k21_0_177
+    · exact k21_0_178
+    · exact k21_0_179
+    · exact k21_0_180
+    · exact k21_0_181
+    · exact k21_0_182
+    · exact k21_0_183
+    · exact k21_0_184
+    · exact k21_0_185
+    · exact k21_0_186
+    · exact k21_0_187
+    · exact k21_0_188
+    · exact k21_0_189
+    · exact k21_0_190
+    · exact k21_0_191
+    · exact k21_0_192
+    · exact k21_0_193
+    · exact k21_0_194
+    · exact k21_0_195
+    · exact k21_0_196
+    · exact k21_0_197
+    · exact k21_0_198
+    · exact k21_0_199
+    · exact k21_0_200
+    · exact k21_0_201
+    · exact k21_0_202
+  · refine Asm.hclsAt_of_cover Asm.A (21 : Fin 97) 1 [(0, 1)] (by decide +kernel) ?_
+    intro p hp
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+    rcases hp with rfl
+    · exact k21_1_0
+  · refine Asm.hclsAt_of_cover Asm.A (21 : Fin 97) 2 [(0, 1)] (by decide +kernel) ?_
+    intro p hp
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+    rcases hp with rfl
+    · exact k21_2_0
+  · refine Asm.hclsAt_of_cover Asm.A (21 : Fin 97) 3 [(0, 1)] (by decide +kernel) ?_
+    intro p hp
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+    rcases hp with rfl
+    · exact k21_3_0
+  · refine Asm.hclsAt_of_cover Asm.A (21 : Fin 97) 4 [(0, 1)] (by decide +kernel) ?_
+    intro p hp
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+    rcases hp with rfl
+    · exact k21_4_0
+  · refine Asm.hclsAt_of_cover Asm.A (21 : Fin 97) 5 [(0, 4)] (by decide +kernel) ?_
+    intro p hp
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+    rcases hp with rfl
+    · exact k21_5_0
+
+end CFSG.LeanEval.Ore.Fi23S

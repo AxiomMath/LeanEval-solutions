@@ -1,0 +1,169 @@
+module
+
+public import LeanEval.Ore.Sporadic.MWord.Basic
+public import CFSG.Certificates.Kernel.KDense.Y443.Pairs
+public import LeanEval.Ore.Sporadic.MLoc.C5B.Id.Words
+
+public section
+
+namespace CFSG.Applications.LeanEval.Ore.Sporadic.MLoc.C5B.Id.Kd
+
+open CFSG.Monster.AxisCount CFSG.YGroups.Y443.EdgeNoncomm
+
+@[expose] def l0 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_a ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_ai
+@[expose] def r0 : List Native.Gen := []
+@[expose] def l1 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_b ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_bi
+@[expose] def r1 : List Native.Gen := []
+@[expose] def l2 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_w ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cj
+@[expose] def r2 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cj ++ CFSG.LeanEval.Ore.M.C5B.Id.xW
+@[expose] def l3 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_ai ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_ai
+@[expose] def r3 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_ai2
+@[expose] def l4 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_b ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_ai2
+@[expose] def r4 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_wt
+@[expose] def l5 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_wt ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_wt
+@[expose] def r5 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_wt_p2
+@[expose] def l6 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_wt ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_wt_p2
+@[expose] def r6 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_w
+@[expose] def l7 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_b ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_b
+@[expose] def r7 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_b2
+@[expose] def l8 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_a ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_b2
+@[expose] def r8 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_g3
+@[expose] def l9 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_g3 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_g3
+@[expose] def r9 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_g3_p2
+@[expose] def l10 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_g3 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_g3_p2
+@[expose] def r10 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp
+@[expose] def l11 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp
+@[expose] def r11 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp_p2
+@[expose] def l12 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp
+@[expose] def r12 : List Native.Gen := []
+@[expose] def l13 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_ai ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_b
+@[expose] def r13 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v1w1
+@[expose] def l14 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v1w1 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_v1w1
+@[expose] def r14 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v1w1_p2
+@[expose] def l15 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v1w1_p2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_v1w1_p2
+@[expose] def r15 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vp
+@[expose] def l16 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vp ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_vp
+@[expose] def r16 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vp_p2
+@[expose] def l17 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vp
+@[expose] def r17 : List Native.Gen := []
+@[expose] def l18 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_b ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_ai
+@[expose] def r18 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w1
+@[expose] def l19 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w1 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_bi
+@[expose] def r19 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w2
+@[expose] def l20 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_bi
+@[expose] def r20 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w3
+@[expose] def l21 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w3 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_a
+@[expose] def r21 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w4
+@[expose] def l22 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w4 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w4
+@[expose] def r22 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w4_p2
+@[expose] def l23 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w4_p2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w4_p2
+@[expose] def r23 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w4_p4
+@[expose] def l24 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w4 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_v2w4_p4
+@[expose] def r24 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2
+@[expose] def l25 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_v2
+@[expose] def r25 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2_p2
+@[expose] def l26 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2
+@[expose] def r26 : List Native.Gen := []
+@[expose] def l27 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_vp
+@[expose] def r27 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v12
+@[expose] def l28 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_vp
+@[expose] def r28 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vp ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_v2
+@[expose] def l29 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v12 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_v12
+@[expose] def r29 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v12_p2
+@[expose] def l30 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_v12
+@[expose] def r30 : List Native.Gen := []
+@[expose] def l31 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_b ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_ai
+@[expose] def r31 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1w1
+@[expose] def l32 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1w1 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_b
+@[expose] def r32 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1w2
+@[expose] def l33 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1w2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_b
+@[expose] def r33 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1w3
+@[expose] def l34 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1w3 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_a
+@[expose] def r34 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1w4
+@[expose] def l35 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1w4 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_f1w4
+@[expose] def r35 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1
+@[expose] def l36 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_a ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_bi
+@[expose] def r36 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2w1
+@[expose] def l37 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2w1 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_a
+@[expose] def r37 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2w2
+@[expose] def l38 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2w2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_b
+@[expose] def r38 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2w3
+@[expose] def l39 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2w3 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_ai
+@[expose] def r39 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2w4
+@[expose] def l40 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2w4 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_f2w4
+@[expose] def r40 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2
+@[expose] def l41 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vp ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_f1
+@[expose] def r41 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_vp
+@[expose] def l42 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_f1
+@[expose] def r42 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1_p2
+@[expose] def l43 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1_p2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_f1_p2
+@[expose] def r43 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1_p4
+@[expose] def l44 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_f1_p4
+@[expose] def r44 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1_p5
+@[expose] def l45 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f1
+@[expose] def r45 : List Native.Gen := []
+@[expose] def l46 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_f2
+@[expose] def r46 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp
+@[expose] def l47 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_f2
+@[expose] def r47 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2_p2
+@[expose] def l48 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2_p2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_f2_p2
+@[expose] def r48 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2_p4
+@[expose] def l49 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_f2_p4
+@[expose] def r49 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2_p5
+@[expose] def l50 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_f2
+@[expose] def r50 : List Native.Gen := []
+@[expose] def l51 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q0 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_q0
+@[expose] def r51 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q0_p2
+@[expose] def l52 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_q2
+@[expose] def r52 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q2_p2
+@[expose] def l53 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_q2_p2
+@[expose] def r53 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q2_p3
+@[expose] def l54 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q2_p3 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_q0_p2
+@[expose] def r54 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_0_acc1
+@[expose] def l55 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q3 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_0_acc1
+@[expose] def r55 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_0_acc2
+@[expose] def l56 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q4 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_0_acc2
+@[expose] def r56 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_0
+@[expose] def l57 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vp ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_0
+@[expose] def r57 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_0 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_vp
+@[expose] def l58 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q0_p2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_q0_p2
+@[expose] def r58 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q0_p4
+@[expose] def l59 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q1 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_q1
+@[expose] def r59 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q1_p2
+@[expose] def l60 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q1 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_q1_p2
+@[expose] def r60 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q1_p3
+@[expose] def l61 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q1_p3 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_q0_p4
+@[expose] def r61 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_1_acc1
+@[expose] def l62 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q2_p2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_1_acc1
+@[expose] def r62 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_1_acc2
+@[expose] def l63 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q5 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_1_acc2
+@[expose] def r63 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_1
+@[expose] def l64 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vp ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_1
+@[expose] def r64 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vp_1 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_vp
+@[expose] def l65 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q1_p2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_q0_p2
+@[expose] def r65 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_0_acc1
+@[expose] def l66 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_0_acc1
+@[expose] def r66 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_0
+@[expose] def l67 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_0
+@[expose] def r67 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_0 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp
+@[expose] def l68 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q1_p3 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_q0
+@[expose] def r68 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_1_acc1
+@[expose] def l69 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q3 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_1_acc1
+@[expose] def r69 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_1
+@[expose] def l70 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_1
+@[expose] def r70 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_1 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp
+@[expose] def l71 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q4 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_q0
+@[expose] def r71 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_2
+@[expose] def l72 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_2
+@[expose] def r72 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_2 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp
+@[expose] def l73 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q1 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_q0_p4
+@[expose] def r73 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_3_acc1
+@[expose] def l74 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_q5 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_3_acc1
+@[expose] def r74 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_3
+@[expose] def l75 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_3
+@[expose] def r75 : List Native.Gen := CFSG.LeanEval.Ore.M.C5B.Id.c5_cq_vpp_3 ++ CFSG.LeanEval.Ore.M.C5B.Id.c5_vpp
+
+@[expose] noncomputable def pp : List (List Native.Gen × List Native.Gen) :=
+  [(l0, r0), (l1, r1), (l2, r2), (l3, r3), (l4, r4), (l5, r5), (l6, r6), (l7, r7), (l8, r8), (l9, r9), (l10, r10), (l11, r11), (l12, r12), (l13, r13), (l14, r14), (l15, r15), (l16, r16), (l17, r17), (l18, r18), (l19, r19), (l20, r20), (l21, r21), (l22, r22), (l23, r23), (l24, r24), (l25, r25), (l26, r26), (l27, r27), (l28, r28), (l29, r29), (l30, r30), (l31, r31), (l32, r32), (l33, r33), (l34, r34), (l35, r35), (l36, r36), (l37, r37), (l38, r38), (l39, r39), (l40, r40), (l41, r41), (l42, r42), (l43, r43), (l44, r44), (l45, r45), (l46, r46), (l47, r47), (l48, r48), (l49, r49), (l50, r50), (l51, r51), (l52, r52), (l53, r53), (l54, r54), (l55, r55), (l56, r56), (l57, r57), (l58, r58), (l59, r59), (l60, r60), (l61, r61), (l62, r62), (l63, r63), (l64, r64), (l65, r65), (l66, r66), (l67, r67), (l68, r68), (l69, r69), (l70, r70), (l71, r71), (l72, r72), (l73, r73), (l74, r74), (l75, r75)] ++ [(l0, r0), (l1, r1), (l2, r2), (l3, r3), (l4, r4), (l5, r5), (l6, r6), (l7, r7), (l8, r8), (l9, r9), (l10, r10), (l11, r11), ([], []), (l13, r13), (l14, r14), (l15, r15), (l16, r16), ([], []), (l18, r18), (l19, r19), (l20, r20), (l21, r21), (l22, r22), (l23, r23), (l24, r24), (l25, r25), ([], []), (l27, r27), (l28, r28), (l29, r29), ([], []), (l31, r31), (l32, r32), (l33, r33), (l34, r34), (l35, r35), (l36, r36), (l37, r37), (l38, r38), (l39, r39), (l40, r40), (l41, r41), (l42, r42), (l43, r43), (l44, r44), ([], []), (l46, r46), (l47, r47), (l48, r48), (l49, r49), ([], []), (l51, r51), (l52, r52), (l53, r53), (l54, r54), (l55, r55), (l56, r56), (l57, r57), (l58, r58), (l59, r59), (l60, r60), (l61, r61), (l62, r62), (l63, r63), (l64, r64), (l65, r65), (l66, r66), (l67, r67), (l68, r68), (l69, r69), (l70, r70), (l71, r71), (l72, r72), (l73, r73), (l74, r74), (l75, r75)] ++ [(l0, r0), (l1, r1), (l2, r2), (l3, r3), (l4, r4), (l5, r5), (l6, r6), (l7, r7), (l8, r8), (l9, r9), (l10, r10), (l11, r11), ([], []), (l13, r13), (l14, r14), (l15, r15), (l16, r16), ([], []), (l18, r18), (l19, r19), (l20, r20), (l21, r21), (l22, r22), (l23, r23), (l24, r24), (l25, r25), ([], []), (l27, r27), (l28, r28), (l29, r29), ([], []), (l31, r31), (l32, r32), (l33, r33), (l34, r34), (l35, r35), (l36, r36), (l37, r37), (l38, r38), (l39, r39), (l40, r40), (l41, r41), (l42, r42), (l43, r43), (l44, r44), ([], []), (l46, r46), (l47, r47), (l48, r48), (l49, r49), ([], []), (l51, r51), (l52, r52), (l53, r53), (l54, r54), (l55, r55), (l56, r56), (l57, r57), (l58, r58), (l59, r59), (l60, r60), (l61, r61), (l62, r62), (l63, r63), (l64, r64), (l65, r65), (l66, r66), (l67, r67), (l68, r68), (l69, r69), (l70, r70), (l71, r71), (l72, r72), (l73, r73), (l74, r74), (l75, r75)]
+
+end CFSG.Applications.LeanEval.Ore.Sporadic.MLoc.C5B.Id.Kd
