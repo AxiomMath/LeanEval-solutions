@@ -29,6 +29,16 @@ The proofs are in two Lake projects, by the library they build on:
 | [Ore conjecture](cfsg/LeanEval/Ore/Solution.lean#L14) | Every element of a finite nonabelian simple group is a commutator. | M. W. Liebeck, E. A. O'Brien, A. Shalev and P. H. Tiep, The Ore conjecture, J. Eur. Math. Soc. 12 (2010), 939–1008, Theorem 1. [link](https://doi.org/10.4171/JEMS/220) | 1.5M | 3.6M |
 | [Schreier conjecture](cfsg/LeanEval/Schreier/Solution.lean#L11) | For every finite simple group S, the outer automorphism group Out(S) = Aut(S)/Inn(S) is solvable. | Conjectured by O. Schreier, Über die Erweiterung von Gruppen II, Abh. Math. Sem. Univ. Hamburg 4 (1926); a consequence of the classification of finite simple groups. | 45 | 807K |
 
+## Build times
+
+Wall-clock times for `lake build` of each problem's `Solution`, `SolutionConditional` and `Challenge` targets on AWS. Mathlib's cache (`lake exe cache get`) and the Stacks and CFSG caches (LeanEval's [`scripts/fetch_dependency_caches.sh`](https://github.com/leanprover/lean-eval/blob/main/scripts/fetch_dependency_caches.sh)) were fetched before timing, so these times cover the solutions themselves. Ore's certificate modules take up to about 170 GB each, so its build ran with `LEAN_NUM_THREADS=40` to fit in memory; 489 modules killed for memory in that pass were rebuilt by a second `lake build` with `LEAN_NUM_THREADS=12` (50 h 38 min and 3 h 55 min).
+
+| Folder | Machine | Jobs | Wall clock | Peak memory |
+|---|---|--:|--:|--:|
+| `stacks/` (6 problems) | c7i.24xlarge (96 vCPU, 192 GB) | 47,378 | 2 h 30 min | 25.8 GB |
+| `cfsg/` without Ore (4 problems) | c7i.48xlarge (192 vCPU, 384 GB) | 243,709 | 1 h 06 min | 62.6 GB |
+| `cfsg/` Ore | r7i.48xlarge (192 vCPU, 1.5 TB) | 316,470 | 54 h 33 min | 168.5 GB |
+
 ## License
 
 [Apache 2.0](LICENSE). Vendored code keeps its license and attribution; see the `ATTRIBUTION.md` and `LICENSE` files inside `stacks/LeanEval/`.
